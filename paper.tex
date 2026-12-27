@@ -1,0 +1,867 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{longtable,array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\nm}[1]{\lVert #1\rVert_{\T}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Imm}{Im}
+% anchor for a defining passage
+\newcommand{\nt}[1]{\phantomsection\label{nt:#1}}
+% row of the table of notation: symbol, meaning, section, anchor
+\newcommand{\nrow}[4]{#1 & #2 & \S\ref{#3} & \hyperref[nt:#4]{p.~\pageref*{nt:#4}}\\}
+
+\title[The almost Mathieu operator on the phase transition line]
+{A square summability criterion for the almost Mathieu operator on the phase transition line}
+\subjclass[2020]{47B36, 81Q10, 37C55}
+\keywords{Almost Mathieu operator, phase resonance, spectral transition, singular continuous spectrum, point spectrum}
+
+\date{December 2026}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\pagestyle{plain}
+\setlength{\emergencystretch}{3em}
+\usepackage{graphicx}
+\usepackage{placeins}
+\begin{document}
+
+\begin{abstract}
+We consider the supercritical almost Mathieu operator with coupling $2\lambda$, $\lambda>1$, at a frequency without exponential frequency resonances. We study phases whose strong phase resonances occur exactly at the rate $\log\lambda$, along a sequence $n_j$ with $\log|n_{j+1}|=o(|n_j|)$. For all such pairs of frequency and phase the spectrum is pure point if a sequence built from the products of the small divisors is square summable, and purely singular continuous otherwise. In the first case no eigenfunction decays exponentially. Both cases occur, at one and the same frequency, for dense sets of phases which differ only in the order of the signs of the resonances. The hypotheses force the frequency to be non-Diophantine, and they cover only a part of the transition line.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+\phantomsection\label{nt:H}Let
+\[
+ (H_\theta u)(x)=u(x+1)+u(x-1)+V(\theta+x\alpha)\,u(x),\qquad V(t)=2\lambda\cos 2\pi t,
+\]
+on $\ell^2(\Z)$, with irrational frequency $\alpha$, phase $\theta$ and coupling $\lambda>1$, and put $L=\log\lambda$. \phantomsection\label{nt:nm}Write $\nm t$ for the distance from $t$ to the nearest integer and define the two resonance exponents
+\[
+ \beta(\alpha)=\limsup_{|k|\to\infty}\frac{-\log\nm{k\alpha}}{|k|},\qquad
+ \delta(\alpha,\theta)=\limsup_{|k|\to\infty}\frac{-\log\nm{2\theta+k\alpha}}{|k|}.
+\]
+When $\beta(\alpha)=0$, the transition line is $L=\delta(\alpha,\theta)$. For Diophantine $\alpha$, Jitomirskaya and Liu \cite{JLphase} proved that the spectrum is purely singular continuous if $L<\delta$ and that there is Anderson localization if $L>\delta$. The arithmetic transition has recently been determined for all $\alpha$ and $\theta$ away from the transition line, in the preprints \cite{JLcomplete,HWY}; see \cite{HW} for earlier results on particular pairs $(\alpha,\theta)$. In \cite{JLcomplete} the transition line is given by the growth rate $R(\alpha,\theta)$ of $1/C^\pm_N$, where\phantomsection\label{nt:C}
+\begin{equation}\label{eq:C}
+ C^{\pm}_N=\prod_{i=1}^{N}\varphi(i\alpha)\,\varphi(2\theta\pm i\alpha),\qquad \varphi(t)=2|\sin\pi t|,
+\end{equation}
+and $R=\delta$ when $\beta=0$. The theorems there assume $L\ne R$.
+
+On the line itself much less is known, and the general case $L=R$ is left open in \cite[Remark~1.2]{JLcomplete}. On the frequency transition line $L=\beta$, there is a dense set of frequencies at which the spectrum is purely singular continuous for all phases, and another at which it is pure point for almost every phase \cite[Theorem~1.2]{AJZ}; on that line no eigenfunction decays exponentially \cite[Remark~1.1]{AJZ}. For the phase transition line $L=\delta$, it is also reported that both types of spectrum occur, with reference to a manuscript of Jitomirskaya and Yang \cite{JY}; see \cite[p.~1105]{JitICM}, where it is said as well that there is no good conjecture on where the arithmetic thresholds within the transition lines lie. For comparison, for the Maryland model the spectral decomposition is known for all values of the parameters \cite[Theorem~1.1]{JLMaryland}; there the Lyapunov exponent equals the relevant arithmetic exponent for at most two energies.
+
+This paper gives a criterion which decides the spectral type for a class of pairs $(\alpha,\theta)$ on the line $L=\delta$, $\beta=0$.
+
+\subsection{Results}
+\phantomsection\label{nt:A}Put
+\begin{equation}\label{eq:A}
+ A(0)=1,\qquad A(\pm N)=\frac{\lambda^{-N}}{C^{\pm}_N}\quad(N\ge1).
+\end{equation}
+\phantomsection\label{nt:hyp}We assume that $\beta(\alpha)=0$ and that there are integers $n_j$, $j\ge1$, with $N_j=|n_j|$ strictly increasing, such that
+\begin{equation}\label{eq:hyp}
+ \lim_{j\to\infty}\frac{-\log\nm{2\theta+n_j\alpha}}{N_j}=L,\qquad
+ \lim_{j\to\infty}\frac{\log N_{j+1}}{N_j}=0 .
+\end{equation}
+Under these assumptions $2\theta\notin\alpha\Z+\Z$, so all the quantities in \eqref{eq:A} are finite, and $\delta(\alpha,\theta)=L$ (Lemma~\ref{lem:arith}).
+
+\begin{theorem}\label{thm:main}
+Let $\lambda>1$, $\beta(\alpha)=0$, and assume \eqref{eq:hyp}.
+\begin{enumerate}
+\item If $\sum_{k\in\Z}A(k)^2<\infty$, then $H_\theta$ has pure point spectrum.
+\item If $\sum_{k\in\Z}A(k)^2=\infty$, then $H_\theta$ has purely singular continuous spectrum.
+\item The series $\sum_{k\in\Z}A(k)^2$ converges if and only if $\sum_jA(n_j)^2$ converges.
+\item One has $\log A(n_j)=o(N_j)$. For every eigenfunction $u$ of $H_\theta$ there is $x\in\{0,1\}$ such that $|u(n_j-x)|$ is bounded above and below by constant multiples of $A(n_j)$ for all large $j$. In particular no eigenfunction decays exponentially.
+\end{enumerate}
+\end{theorem}
+
+The restriction \eqref{eq:hyp} is strong. It forces $n_j-n_{j-1}=\pm b_jQ_j$, where $Q_j$ is a continued fraction denominator of $\alpha$ with $\nm{Q_j\alpha}=e^{-(L+o(1))N_{j-1}}$ and $Q_j/N_{j-1}\to\infty$ (Lemma~\ref{lem:arith}). Hence $\alpha$ is not Diophantine, the set of frequencies allowed by \eqref{eq:hyp} has Lebesgue measure zero, and Theorem~\ref{thm:main} says nothing about Diophantine frequencies. It does not describe the whole line $L=\delta$.
+
+The criterion depends on more than the sizes of the individual resonances. The following theorem makes this explicit.
+
+\begin{theorem}\label{thm:signs}
+For every $\lambda>1$ there are an irrational $\alpha$ with $\beta(\alpha)=0$, a sequence of positive integers $q_j$, $j\ge j_0$, and phases $\theta_\varsigma$, indexed by sign sequences $\varsigma\in\{-1,1\}^{\{j\ge j_0\}}$, such that each pair $(\alpha,\theta_\varsigma)$ satisfies \eqref{eq:hyp} with $n_j=\sum_{i=j_0}^{j}\varsigma_iq_i$, and
+\begin{enumerate}
+\item if $\varsigma$ is eventually constant, then $H_{\theta_\varsigma}$ has pure point spectrum;
+\item if $\varsigma$ changes sign infinitely often, then $H_{\theta_\varsigma}$ has purely singular continuous spectrum.
+\end{enumerate}
+The same holds for the translates $\theta_\varsigma+k\alpha$, $k\in\Z$, so each of the two behaviours occurs for a dense set of phases.
+\end{theorem}
+
+Here, up to a factor tending to $1$, the numbers $\nm{2\theta_\varsigma+n_j\alpha}$ do not depend on $\varsigma$.
+
+\subsection{The mechanism}
+Let $u$ solve $H_\theta u=Eu$ with $u(0)=1$ and moderate growth, and put $X_j=u(n_j)^2$, $a_j=A(n_j)^2$, $\varepsilon_j=\sgn(n_jn_{j-1})$. The core of the proof is the relation
+\begin{equation}\label{eq:law-intro}
+ \frac{X_j}{(1-X_j)^2}=\frac{a_j}{a_{j-1}^{\varepsilon_j}}\,X_{j-1}^{\varepsilon_j}\,\bigl(1+o(1)\bigr).
+\end{equation}
+The equation $X/(1-X)^2=z$ has two roots, $y<1$ and $1/y$. The series in Theorem~\ref{thm:main} converges exactly when the small root, followed for all large $j$, gives a square summable solution. What remains is to show that for almost every energy, with respect to the spectral measure, the large root is taken only finitely often. This follows from an identity for averages: on the average the two roots carry the fractions $1/(1+y)$ and $y/(1+y)$ of the spectral measure carried by the energies near a given one (Proposition~\ref{prop:average}).
+
+\subsection{Overview of the paper}\label{sec:overview}
+Section~\ref{sec:arith} draws the arithmetic consequences of \eqref{eq:hyp}: consecutive resonances differ by a multiple of a continued fraction denominator, and there are no other exponentially strong phase resonances. Section~\ref{sec:estimates} uses Lagrange interpolation and expansions of the Green function to show that a polynomially bounded solution is small away from $0$ and from the resonance. Section~\ref{sec:law} proves the relation \eqref{eq:law-intro}, which we call the reflection law. The solution is compared with its reflection about $n_j/2$. Removing two sites in each period leaves open intervals; eliminating them gives a chain, whose end to end Green function is computed. Two quantities which enter this computation are controlled by Aubry duality (Lemma~\ref{lem:current}) and by a periodic approximation (Lemma~\ref{lem:curv}). Section~\ref{sec:products} shows that the coefficient in the law is given by the products \eqref{eq:C}. In Section~\ref{sec:proof} we estimate the spectral measure of small intervals, average the law over the spectral measure, and treat the divergent and the convergent case. Section~\ref{sec:signs} proves Theorem~\ref{thm:signs}.
+
+\subsection{Conventions}\label{sec:conv}
+Throughout, $\lambda>1$, $\beta(\alpha)=0$ and, from Section~\ref{sec:law} on, \eqref{eq:hyp} holds. As usual $\dist$, $\sgn$, $\tr$ and $\Imm$ denote distance, sign, trace and imaginary part.\phantomsection\label{nt:op} \phantomsection\label{nt:conv}The letters $c,C,\gamma$ denote positive constants which may change from line to line. In estimates indexed by $j$, the symbols $o(\cdot)$, $O(\cdot)$ and the constants may depend on $\lambda,\alpha,\theta$ and the sequence $(n_j)$, but not on $j$, on the energy or on the solution. Estimates hold for all sufficiently large $j$. A solution of $H_\theta u=Eu$, or of the same equation at another phase, always means a real solution.
+
+\section{Arithmetic}\label{sec:arith}
+
+\phantomsection\label{nt:s}Put $s(k)=\nm{2\theta+k\alpha}$ and $r(k)=-\log s(k)$.
+
+\begin{lemma}\label{lem:arith}
+Assume $\beta(\alpha)=0$ and \eqref{eq:hyp}.
+\begin{enumerate}
+\item $s(k)\ne0$ for all $k$, and $N_j/N_{j-1}\to\infty$.
+\item For large $j$ there are a continued fraction denominator $Q=Q_j$ of $\alpha$ and an integer $b=b_j\ge1$ with $|n_j-n_{j-1}|=bQ$. With $\omega=\omega_j=\nm{Q\alpha}$, $p=N_{j-1}$ and $n=N_j$,
+\begin{equation}\label{eq:Qb}
+ \omega=e^{-Lp+o(p)},\quad b\omega=s(n_{j-1})\bigl(1+O(e^{-cn})\bigr),\quad\frac Qp\to\infty,\quad\log n=o(p),\quad bQ=n\,(1+o(1)).
+\end{equation}
+The continued fraction denominator following $Q$ exceeds $1/(2\omega)$.
+\item $r(k)\le o(|k|)$ as $|k|\to\infty$ with $k\notin\{n_i:i\ge1\}$. Consequently $\delta(\alpha,\theta)=L$.
+\end{enumerate}
+\phantomsection\label{nt:Qb}\end{lemma}
+
+\begin{proof}
+If $s(k_0)=0$, then $s(k)=\nm{(k-k_0)\alpha}$, and $\beta=0$ gives $r(n_j)=o(N_j)$, contrary to \eqref{eq:hyp}. If $N_j\le CN_{j-1}$ along a subsequence, then $\nm{(n_j-n_{j-1})\alpha}\le s(n_j)+s(n_{j-1})\le e^{-(L-o(1))N_{j-1}}$ with $0<|n_j-n_{j-1}|\le(C+1)N_{j-1}$, again contrary to $\beta=0$.
+
+For (2), let $\Delta n=|n_j-n_{j-1}|$, so that $\Delta n=n(1+o(1))$ and $\log \Delta n=o(p)$ by \eqref{eq:hyp}. Since $s(n_j)/s(n_{j-1})$ is exponentially small in $n$, we have $\nm{\Delta n\alpha}=s(n_{j-1})(1+O(e^{-cn}))=e^{-Lp+o(p)}$. In particular $\Delta n\,\nm{\Delta n\,\alpha}<1/2$. If $A_0$ is the integer nearest to $\Delta n\alpha$, then $|\alpha-A_0/\Delta n|<1/(2\Delta n^2)$, so by Legendre's criterion the reduced fraction of $A_0/\Delta n$ is a convergent of $\alpha$. Let $Q$ be its denominator and $b=\Delta n/Q$. Then $\nm{\Delta n\alpha}=b\,\nm{Q\alpha}$, and $\log b=o(p)$. Hence $\omega=e^{-Lp+o(p)}$. Since $\beta=0$ gives $\omega\ge e^{-o(Q)}$, we get $Q/p\to\infty$. The last assertion of (2) holds because $\nm{q\alpha}>1/(q+q')\ge1/(2q')$ for consecutive denominators $q<q'$.
+
+For (3) it suffices to treat $p\le|k|\le n$ with $k\ne n_{j-1},n_j$. Since $s$ and the hypotheses are unchanged under $(\alpha,k)\mapsto(-\alpha,-k)$, we may assume $n_j=n>0$. Note $Q\le 2n$. If $k-n_j$ is not a multiple of $Q$, write $k-n_j=tQ+d$ with $0<|d|\le Q/2$. Best approximation gives $\nm{d\alpha}\ge1/(2Q)$, so $s(k)\ge 1/(2Q)-|t|\omega-s(n_j)\ge1/(4Q)$, as $n\omega\to0$ and $Qn\omega\to 0$. Hence $r(k)=o(p)=o(|k|)$. If $k-n_j=tQ$ with $t\ne0$, then $\nm{tQ\alpha}=|t|\omega\ge\omega$ and $s(k)\ge\omega/2$. Here $k\equiv n_{j-1}$ modulo $Q$ and $k\ne n_{j-1}$, so $|k|\ge Q-p$. Since $p=o(Q)$, we get $p=o(|k|)$ and again $r(k)=o(|k|)$.
+\end{proof}
+
+The next estimates are of a standard kind; compare \cite[Lemma~2.5]{HWY}.
+
+\begin{lemma}\label{lem:sines}
+Let $\beta(\alpha)=0$ and fix $C>0$. There is $e(M)=o(M)$ such that for all $M\ge1$, all $t\in\R$ and all intervals $I\subset\Z$ with $|I|\le CM$,
+\[
+ \sum_{l\in I}\log\varphi(t+l\alpha)\le e(M),\qquad
+ \sum_{l\in I\setminus\{l_*\}}\log\varphi(t+l\alpha)\ge-e(M),
+\]
+where $l_*\in I$ minimizes $\nm{t+l\alpha}$.
+\phantomsection\label{nt:e}\end{lemma}
+
+\begin{proof}
+For $0<\tau<1$ \phantomsection\label{nt:gtau}let $g_\tau(x)=\log\max(\varphi(x),\tau)$. It is continuous, $\int_0^1g_\tau\ge\int_0^1\log\varphi=0$, and $\int_0^1g_\tau\to0$ as $\tau\to0$. By unique ergodicity, $\sum_{l\in I}g_\tau(t+l\alpha)=|I|\int g_\tau+o(M)$ uniformly in $t$ and $I$. This gives the upper bound, since $\log\varphi\le g_\tau$ and $\tau$ is arbitrary.
+
+For the lower bound it suffices to estimate the deficit $\sum_{l\in I\setminus\{l_*\}}\bigl(g_\tau(t+l\alpha)-\log\varphi(t+l\alpha)\bigr)$ by $C'\tau M+o(M)$. Put $x_l=t+l\alpha$. A term is nonzero only if $\varphi(x_l)<\tau$, and then it is at most $\log(\tau/(4\nm{x_l}))$, because $\varphi(x)\ge4\nm x$. Cut $I$ into at most $C+1$ intervals $I'$ of length at most $M$, and let $q\le M<q'$ be consecutive denominators. Cut each $I'$ into blocks of length at most $q$. In a block the points $x_l$ are separated by at least $1/(2q)$. Hence the $i$-th closest to $0$, $i\ge2$, satisfies $\nm{x_l}\ge(i-1)/(4q)$, and the terms other than the closest one add up to at most $\sum_{1\le i<\tau q}\log(\tau q/i)\le\tau q$. There are $O(M/q)$ blocks, so these terms contribute $O(\tau M)$.
+
+It remains to treat the closest point $x_l$ of each block, $l\ne l_*$. Let $l'$ minimize $\nm{x_l}$ over $I'$. If $l\ne l'$, then $\nm{x_l}\ge\frac12\nm{(l-l')\alpha}\ge 1/(4q')$, since $|l-l'|<q'$. Each such term costs at most $\log q'=o(q)$, and there are $O(M/q)$ of them, in total $o(M)$. Finally, for the boundedly many points $l'\ne l_*$ we have $\nm{x_{l'}}\ge\frac12\nm{(l'-l_*)\alpha}\ge e^{-o(M)}$, because $\beta=0$.
+\end{proof}
+
+\section{Estimates for solutions}\label{sec:estimates}
+
+\subsection{Transfer matrices}\label{sec:transfer}
+Let $\sigma$ be the spectrum of $H_\theta$, which does not depend on $\theta$. \raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:sigma}}The Lyapunov exponent equals $L$ on $\sigma$ \cite[Corollary~2]{BJ} (the coupling there is twice ours), and the upper bound it gives is uniform in the phase and in $E\in\sigma$ \cite[Corollary~3]{BJ}. \phantomsection\label{nt:e0}Hence the matrices which carry $(u(x),u(x-1))$ to $(u(x+m),u(x+m-1))$, for solutions of $H_\theta u=Eu$ with any $\theta$ and any $E\in\sigma$, have norm at most $e^{L|m|+e_0(M)}$ for $|m|\le 1000M$, where $e_0(M)=o(M)$.
+
+\phantomsection\label{nt:G}For a finite interval $I\subset\Z$ let $H_I$ be the restriction of $H_\theta$ to $I$ with Dirichlet conditions, and $G_I=(E-H_I)^{-1}$ when it exists. Up to sign, $\det(E-H_I)$ is an entry of a transfer matrix, so
+\begin{equation}\label{eq:detup}
+ |\det(E-H_I)|\le e^{L|I|+e_0(M)},\qquad |I|\le 1000M.
+\end{equation}
+If $I=\{x_1,\dots,x_2\}$ and $x_1\le y\le z\le x_2$, then
+\begin{equation}\label{eq:cramer}
+ G_I(y,z)=\frac{\det(E-H_{\{x_1,\dots,y-1\}})\,\det(E-H_{\{z+1,\dots,x_2\}})}{\det(E-H_I)}
+\end{equation}
+with empty determinants equal to $1$; in particular $G_I(x_1,x_2)=1/\det(E-H_I)$. If $(E-H_\theta)u=g$, then for $y\in I$
+\begin{equation}\label{eq:green}
+ u(y)=G_I(y,x_1)u(x_1-1)+G_I(y,x_2)u(x_2+1)+\sum_{z\in I}G_I(y,z)g(z).
+\end{equation}
+
+\subsection{A good determinant}\label{sec:interp}
+Lagrange interpolation is a standard tool in localization proofs for this operator; see \cite[Lemma~2.1]{JLcomplete} and the references there. For an integer $h\ge1$ and $j\in\Z$ let $J_h(j)=\{j-h+1,\dots,j+h-1\}$.
+
+\begin{lemma}\label{lem:interp}
+There is $e_1(M)=o(M)$ with the following property. Let $h\le M$, let $F\subset\Z$ consist of $2h$ integers forming at most three intervals $I$, and let $\theta,E\in\R$. There is $j\in F$ such that
+\[
+ |\det(E-H_{J_h(j)})|\ge e^{L(2h-1)-e_1(M)}\prod_{I}\mathfrak d_I(j)\,\mathfrak s_I(j),
+\]
+where $\mathfrak d_I(j)=1$ if $j\in I$ and $\mathfrak d_I(j)=\min\{1,\min_{i\in I}\varphi((i-j)\alpha)\}$ otherwise, and $\mathfrak s_I(j)=\min\{1,\min_{i\in I,\,i\ne j}\varphi(2\theta+(i+j)\alpha)\}$.
+\phantomsection\label{nt:e1}\end{lemma}
+
+\begin{proof}
+The determinant on $J_h(j)$, as a function of $t=\theta+j\alpha$, is even (reverse the order of the sites) and is a trigonometric polynomial of degree $d=2h-1$. So it equals $P(X_j)$ for a polynomial $P$ of degree $d$, independent of $j$, evaluated at $X_j=2\cos2\pi(\theta+j\alpha)$. Its leading coefficient is $(-\lambda)^d$. We may assume the $X_j$, $j\in F$, are distinct, since otherwise the right side vanishes for a suitable $j\in F$. Lagrange interpolation at the $d+1$ nodes gives $(-\lambda)^d=\sum_{j\in F}P(X_j)\prod_{i\ne j}(X_j-X_i)^{-1}$. Hence for some $j\in F$
+\[
+ |P(X_j)|\ge\frac{\lambda^d}{2h}\prod_{i\in F,\,i\ne j}|X_j-X_i|,
+ \qquad |X_j-X_i|=\varphi((i-j)\alpha)\,\varphi(2\theta+(i+j)\alpha).
+\]
+Apply Lemma~\ref{lem:sines} on each interval $I$, once to the factors $\varphi((i-j)\alpha)$ and once to the factors $\varphi(2\theta+(i+j)\alpha)$. In each product over $i\in I\setminus\{j\}$ only the factor closest to zero has to be kept separately, and it is bounded below by $\mathfrak d_I(j)$, respectively by $\mathfrak s_I(j)$. If $j\in I$ and the index $l_*$ of Lemma~\ref{lem:sines} for the second product is not $j$, then the sum over $I\setminus\{l_*\}$ contains the term $i=j$, which is absent here; that term is at most $\log2$.
+\end{proof}
+
+\subsection{Decay away from a resonance}\label{sec:decay}
+For a solution $u$ \raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:U}}let $U(x)=(u(x),u(x-1))$, with the Euclidean norm. \phantomsection\label{nt:tau}Let $\tau_M=\frac12\min_{0<|d|\le 1000M}\nm{d\alpha}$. Then $-\log\tau_M=o(M)$.
+
+For Diophantine $\alpha$ and $L>\delta(\alpha,\theta)$ much sharper two sided asymptotics are known \cite[Theorem~1.2]{JLphase}. What is needed here is an upper bound of a similar shape which remains valid on the line.
+
+\begin{proposition}\label{prop:decay}
+There is $e_2(M)=o(M)$, depending only on $\lambda$ and $\alpha$, such that the following holds for all large $M$. Let $\theta\in\R$, $E\in\sigma$, and let $u$ solve $H_\theta u=Eu$ with $u(0)=1$ and $|u(x)|\le M^{32}$ for $|x|\le 200M$. There is at most one $k$ with $|k|\le 500M$ and $s(k)<\tau_M$. For $|x|\le 5M$,
+\[
+ |u(x)|\le e^{e_2(M)}\Bigl(e^{-L|x|}+e^{-[L|k|-r(k)]_+-L|x-k|}\Bigr),
+\]
+where $[t]_+=\max(t,0)$ and the second term is absent if there is no such $k$.
+\phantomsection\label{nt:e2}\end{proposition}
+
+\begin{proof}
+Uniqueness is clear from $\nm{(k-k')\alpha}\le s(k)+s(k')$. Let $R=100M$ and $S=\{-R,0,R\}$, adding $k$ to $S$ if it exists and $|k|\le R$.
+
+\emph{Step 1: one expansion.} Let $|y|\le R$ with $d=\dist(y,S)>\rho$, where $\rho=o(M)$ is chosen below. Put $h=\lfloor d/16\rfloor$, $w=\lfloor 3h/4\rfloor$ and $B_0=[-w,w]$, $B_1=[y-w,y+w]$. These blocks are disjoint. A sum $i+i'$ with $i\in B_0$, $i'\in B_1$ lies within $2w<d$ of $y$, hence in $(-R,R)$, and it is not $k$. The sums within $B_0$ and those within $B_1$ lie in disjoint ranges, so at most one block contains two distinct sites with sum $k$; in that block keep only the sites on one side of $k/2$, the more numerous one. At least $3w+1\ge 2h$ sites remain. Remove end sites until there are $2h$. The resulting set $F$ has no two distinct elements with sum $k$, and all sums and differences of its elements are at most $500M$ in modulus. By Lemma~\ref{lem:interp}, applied with $20M$ in place of $M$, some $j\in F$ satisfies $|\det(E-H_{J_h(j)})|\ge e^{L(2h-1)-o(M)}$. Let $x=0$ or $x=y$ according to the block containing $j$. Then $x\in J_h(j)$, and \eqref{eq:green}, \eqref{eq:cramer}, \eqref{eq:detup} give
+\begin{equation}\label{eq:step}
+ |u(x)|\le e^{e'}\sum_{z=j\pm h}e^{-L|x-z|}|u(z)|,\qquad h/4\le|x-z|\le 7h/4,
+\end{equation}
+with $e'=o(M)$ independent of $y$. We may take $e'\ge 41\log M$. Choose $\gamma=(e'/M)^{1/2}$ and $\rho=200(e'M)^{1/2}$. If $x=0$, then \eqref{eq:step} reads $1\le 2e^{e'-Lh/4}M^{32}<1$, which is impossible. So \eqref{eq:step} holds at $x=y$.
+
+\emph{Step 2: maximum principle.} Put $F_0(y)=\sum_{q\in S}|U(q)|e^{-(L-\gamma)|y-q|}>0$ and let $K=\max_{|y|\le R}|u(y)|/F_0(y)$, the maximum over integers. Note $F_0(z)\le e^{(L-\gamma)|y-z|}F_0(y)$. If the maximum is attained at $y$ with $\dist(y,S)>\rho$, then \eqref{eq:step} gives $K F_0(y)=|u(y)|\le e^{e'}KF_0(y)\sum_z e^{-\gamma|y-z|}\le 2e^{e'-\gamma\rho/65}KF_0(y)<KF_0(y)$, a contradiction. (The points $z$ lie in $[-R,R]$ because $|z-y|<\dist(y,S)$.) Hence the maximum is attained within $\rho$ of some $q\in S$, where the transfer bound gives $K\le e^{2L\rho+e_0(M)}$. Since $\gamma M=o(M)$, we conclude
+\begin{equation}\label{eq:sharp}
+ |u(y)|\le e^{o(M)}\sum_{q\in S}|U(q)|e^{-L|y-q|},\qquad |y|\le R.
+\end{equation}
+
+\emph{Step 3: the terms.} Here $|U(0)|$ and $|U(\pm R)|$ are at most $2M^{32}$, and for $|x|\le 5M$ the terms with $q=\pm R$ are smaller than $e^{-L|x|}$. If $20M<|k|\le R$, the term with $q=k$ is also smaller than $e^{-L|x|}$. It remains to show that if $k$ exists and $K_1=|k|\le 20M$, then
+\begin{equation}\label{eq:mirror}
+ |U(k)|\le e^{o(M)}e^{-[LK_1-r(k)]_+}.
+\end{equation}
+This is clear if $K_1\le\rho$, or if $LK_1\le r(k)$. Otherwise let $h=K_1$ and $F=\{\lfloor k/2\rfloor-h,\dots,\lfloor k/2\rfloor+h-1\}$. In Lemma~\ref{lem:interp} the only small factor in $\mathfrak s_F(j)$ is the one with $i=k-j$, which is at least $s(k)$. So some $j\in F$ satisfies $|\det(E-H_{J_h(j)})|\ge e^{L(2h-1)-o(M)-r(k)}$. Let $q\in\{0,k\}$ be closer to $j$. Then $|j-q|\le K_1/2+1$, so $q-1,q,q+1\in J_h(j)$. For each $x$ among these three, expand by \eqref{eq:green} with exits $z=j\pm h$ and bound $u(z)$ by \eqref{eq:sharp}; all the $|U|$ are at most $2M^{32}$. One checks $|x-z|+\dist(z,S)\ge K_1-3$: we have $|q-z|\ge K_1/2-1$, which covers the case where $q$ is the point of $S$ nearest to $z$; the triangle inequality covers the other point of $\{0,k\}$; and $\pm R$ are farther than $K_1$ from $z$. Hence $|u(x)|\le e^{-LK_1+r(k)+o(M)}$. If this bound is less than $1/2$, then $q\ne0$ because $u(0)=1$, so $q=k$, and \eqref{eq:mirror} follows. If it is at least $1/2$, then \eqref{eq:mirror} is trivial.
+\end{proof}
+
+\subsection{Consequences}\label{sec:conseq}
+For a solution $u$ \raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:kappa}}let $\kappa(u)^2=\sum_{x\in\Z}|u(x)|^2(1+|x|)^{-2}$, so that $|u(x)|\le\kappa(u)(1+|x|)$.
+
+\begin{lemma}\label{lem:atres}
+Assume \eqref{eq:hyp}, let $E\in\sigma$ and let $u$ be a solution with $u(0)=1$.
+\begin{enumerate}
+\item If $\kappa(u)\le N_j^{30}$, then $|u(x)|\le e^{o(N_j)}\bigl(e^{-L|x|}+e^{-L|x-n_j|}\bigr)$ for $|x|\le 5N_j$.
+\item If $\kappa(u)\le N_{j-1}^{30}$, then $|u(x)|\le e^{-L|x|/2+o(|x|)}$ for $2N_{j-1}\le|x|\le N_j/2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Apply Proposition~\ref{prop:decay} with $M=N_j$ and $k=n_j$; here $[LN_j-r(n_j)]_+=o(N_j)$.
+
+(2) Apply it with $M=|x|$. We have to bound the second term, when present. If $k$ is not one of the $n_i$, then $r(k)\le o(|k|)+O(1)$ by Lemma~\ref{lem:arith}, so the term is at most $e^{-L(|k|+|x-k|)+o(M)}\le e^{-LM+o(M)}$. If $k=n_i$ with $i<j$, then $|x-k|\ge M-N_{j-1}\ge M/2$. If $k=n_i$ with $i\ge j$, then $|k|\ge 2M$, so $|x-k|\ge M$.
+\end{proof}
+
+\section{The reflection law}\label{sec:law}
+
+\subsection{Comparison with the reflected solution}\label{sec:reflect}
+The use of a Wronskian to compare a solution with its reflection at a phase resonance is known; see \cite{JLphase} and \cite[Section~1]{JLcomplete}.
+\phantomsection\label{nt:zeta}Let $\zeta_i\in(-1/2,1/2)$ represent $2\theta+n_i\alpha$ modulo $1$, so $|\zeta_i|=s(n_i)$. \phantomsection\label{nt:W}For two functions put $W_x(f,g)=f(x+1)g(x)-f(x)g(x+1)$. If $(E-H_\theta)g=\chi g$ and $(E-H_\theta)f=0$, then
+\begin{equation}\label{eq:wr}
+ W_x(f,g)-W_{x-1}(f,g)=\chi(x)f(x)g(x).
+\end{equation}
+\phantomsection\label{nt:chi}For $g(x)=u(n_i-x)$, where $u$ solves $H_\theta u=Eu$, this holds with
+\[
+ \chi_i(x)=V(\theta+x\alpha-\zeta_i)-V(\theta+x\alpha),\qquad|\chi_i(x)|\le Cs(n_i).
+\]
+
+\begin{lemma}\label{lem:compare}
+Let $E\in\sigma$, $u(0)=1$ and $\kappa(u)\le N_i^{30}$. For $|x|\le N_i/2$,
+\[
+ |u(n_i-x)-u(n_i)u(x)|\le e^{L|x|-LN_i+o(N_i)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N=N_i$ and $g(x)=u(n_i-x)$. By Lemma~\ref{lem:atres}(1), $u$ and $g$ are $e^{o(N)}$ on $|x|\le 3N+2$ and $u$ is $e^{-2LN}$ near $x=-3N$. Summing \eqref{eq:wr} from $-3N$ to $0$ gives $|W_0(u,g)|\le e^{-LN+o(N)}$. Let $f=g-u(n_i)u$. Then $f(0)=0$, $f(1)=-W_0(u,g)$, and $(E-H_\theta)f=\chi_ig$. Propagate from $0$ to $x$ with the transfer bound.
+\end{proof}
+
+\subsection{One step}\label{sec:step}
+Fix a large $j$ and \raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:step}}write $p=N_{j-1}$, $n=N_j$. Replacing $(\alpha,n_i)$ by $(-\alpha,-n_i)$ and $u(x)$ by $u(-x)$ preserves the hypotheses and all quantities in the statements below, so in this section we assume $n_j=n>0$. \phantomsection\label{nt:m}Let $m=n_{j-1}$, so $|m|=p$, and $\varepsilon=\varepsilon_j=\sgn m$. With $Q,b,\omega$ as in Lemma~\ref{lem:arith}, $n=m+bQ$. \phantomsection\label{nt:xi}Let $\xi=Q\alpha-A_0$ with $A_0\in\Z$ and $|\xi|=\omega$, and let $\zeta=\zeta_j$. Then $2\theta+m\alpha\equiv\zeta-b\xi$ modulo $1$. \phantomsection\label{nt:T}Put
+\begin{equation}\label{eq:T}
+ T_j=\frac{\lambda^{-bQ}}{(2\pi Q)^{2b}\,\omega^{2b-1}\,s(n_j)\,b\,\bigl((b-1)!\bigr)^2}.
+\end{equation}
+
+\begin{definition}
+A solution $u$ of $H_\theta u=Eu$ with $E\in\sigma$, $u(0)=1$ and $\kappa(u)\le p^{10}$ is called \emph{admissible} (at step $j$).
+\phantomsection\label{nt:adm}\end{definition}
+
+Since $\log n=o(p)$, an admissible $u$ satisfies $|u(x)|\le e^{o(p)}$ for $|x|\le 10n$. \phantomsection\label{nt:cm}Write $\mathsf c=u(m)$ and $\mathsf c_n=u(n)$.
+
+\begin{lemma}\label{lem:prec}
+For admissible $u$ one has $e^{-o(p)}\le|\mathsf c|\le e^{o(p)}$.
+\end{lemma}
+
+\begin{proof}
+Only the lower bound needs proof. Let $g(x)=u(m-x)$ and suppose $|\mathsf c|\le e^{-\gamma p}$ along a sequence of steps. By Lemma~\ref{lem:compare} (with $i=j-1$), $g=\mathsf cu+O(e^{-0.8Lp})$ on $|x|\le p/10$. Hence $u(x)g(x)$ is exponentially small in $p$ there, also for $|x-m|\le p/10$ (by symmetry of the product under $x\mapsto m-x$), and elsewhere on $[-3p,0]$ by Lemma~\ref{lem:atres}(1). Summing \eqref{eq:wr} with $\chi=\chi_{j-1}$ from $-3p$ now gives $|W_0(u,g)|\le e^{-(L+\gamma')p}$ for some $\gamma'>0$. The function $f=g-\mathsf cu$ has $f(0)=0$, $|f(1)|=|W_0(u,g)|$, $f(m)=1-\mathsf c^2$ and forcing $\chi_{j-1}g$. Propagate from $0$ to $m$. The initial term is $O(e^{-\gamma'p/2})$. A forcing term at $x$ between $0$ and $m$ is at most $e^{L(p-|x|)+o(p)}\cdot e^{-Lp+o(p)}|g(x)|$. It is exponentially small for $|x|\le p/10$ because $g$ is, and for $|x|>p/10$ because of the factor $e^{-L|x|}$. So $1-\mathsf c^2\to0$, contradicting $\mathsf c\to0$.
+\end{proof}
+
+\subsection{The phase current}\label{sec:current}
+\raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:D}}Let $V'$ be the derivative of $V$, and
+\[
+ \mathcal D=\sum_{|x|\le p/10}V'(\theta+x\alpha)\,u(x)^2 .
+\]
+
+\begin{lemma}\label{lem:current}
+For admissible $u$, $e^{-o(p)}\le|\mathcal D|\le e^{o(p)}$.
+\end{lemma}
+
+\begin{proof}
+The upper bound is clear. Let $\nu^2=\sum_{|x|\le p/10}u(x)^2\in[1,e^{o(p)}]$ and let $v=u/\nu$ on $|x|\le p/10$, $v=0$ elsewhere. By Lemma~\ref{lem:atres}(1), $|(H_\theta-E)v|\le e^{-Lp/10+o(p)}$, supported on four sites, and $|v(x)|\le e^{-L|x|+o(p)}$. Write $\mathrm e(t)=e^{2\pi it}$, $f(t)=\sum_xv(x)\mathrm e(xt)$ and $F_s(t)=\mathrm e(s\theta)f(t+s\alpha)$. A direct computation gives, uniformly in $s\in\Z$ and $t$,
+\begin{equation}\label{eq:dual}
+ F_{s+1}+F_{s-1}=\lambda^{-1}\bigl(E-2\cos2\pi(t+s\alpha)\bigr)F_s+O(e^{-Lp/10+o(p)}).
+\end{equation}
+The functions $\Imm(F_{s+1}\overline{F_s})$ equal $\Theta_0(t+s\alpha)$, where $\Theta_0=\Imm(F_1\overline{F_0})$. By \eqref{eq:dual} consecutive ones differ by $O(e^{-Lp/10+o(p)})$. So $\Theta_0(t+\alpha)-\Theta_0(t)$ is that small; $\Theta_0$ is a trigonometric polynomial of degree at most $p/5$, and $\nm{l\alpha}\ge e^{-o(p)}$ for $0<|l|\le p$. Hence $\Theta_0=d_0+O(e^{-Lp/10+o(p)})$, where
+\[
+ d_0=\int_0^1\Theta_0=\sum_xv(x)^2\sin2\pi(\theta+x\alpha),\qquad \mathcal D=-4\pi\lambda\nu^2d_0.
+\]
+\phantomsection\label{nt:gs}Next let $g_s=F_s\overline{F_0}$. These satisfy \eqref{eq:dual} (with another error of the same size), the coefficient is real and at most $6$ in modulus, $\Imm g_0=0$ and $\Imm g_1=\Theta_0$. Therefore $|\Imm g_s|\le 7^s\bigl(|d_0|+e^{-Lp/10+o(p)}\bigr)$ for $s\ge0$. Integrating over $t$,
+\[
+ \Bigl|\sum_xv(x)^2\sin2\pi s(\theta+x\alpha)\Bigr|\le7^s\bigl(|d_0|+e^{-Lp/10+o(p)}\bigr).
+\]
+Let $\rho>0$ be small and $h=\lfloor\rho p\rfloor$. Restricting the sum to $|x|\le h$ costs at most $e^{-2Lh+o(p)}$. Now consider the $4h+2$ points $z^\pm_x=\mathrm e(\pm(\theta+x\alpha))$, $|x|\le h$, which are distinct, and let $\ell(z)=\sum_{s=0}^{4h+1}\ell_sz^s$ be the polynomial equal to $1$ at $z^+_0$ and $0$ at the other points. Then
+\[
+ v(0)^2=\sum_{|x|\le h}v(x)^2\bigl(\ell(z^+_x)-\ell(z^-_x)\bigr)
+ =2i\sum_s\ell_s\sum_{|x|\le h}v(x)^2\sin2\pi s(\theta+x\alpha).
+\]
+On the unit circle $|\ell|\le e^{o(p)}$: apply Lemma~\ref{lem:sines} to the numerator from above and to the denominator, whose factors are $\varphi(x\alpha)$ and $\varphi(2\theta+x\alpha)$, from below; the smallest factor $\varphi(2\theta+x\alpha)$ with $|x|\le h$ is $e^{-o(p)}$ because $\nm{(x-m)\alpha}\ge e^{-o(p)}$ and $s(m)$ is much smaller. Hence $|\ell_s|\le e^{o(p)}$. Since $v(0)=1/\nu\ge e^{-o(p)}$,
+\[
+ e^{-o(p)}\le 7^{4h+1}\bigl(|d_0|+e^{-Lp/10+o(p)}\bigr)+e^{-2Lh+o(p)}.
+\]
+The last term is exponentially small. Choosing $\rho$ so small that $7^{4\rho}<e^{L/20}$, we get $|d_0|\ge e^{-4\rho p\log7-o(p)}$. Since $\rho$ is arbitrarily small, $|d_0|\ge e^{-o(p)}$.
+\end{proof}
+
+\subsection{Open intervals}\label{sec:open}
+Let $m_-=\min(0,m)$, $m_+=\max(0,m)$, so $m_+-m_-=p$\raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:mpm}}. \raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:I}}Consider the sets of integers
+\[
+ I_S=\{x:m_-<x<m_+\},\qquad I_L=\{x:m_+<x<Q+m_-\}.
+\]
+Removing all sites $tQ$ and $tQ+m$, $t\in\Z$, from $\Z$ leaves the translates of these two sets. For $I=\{a+1,\dots,a'-1\}$ call $a,a'$ its ends, and \phantomsection\label{nt:psi}let $\psi_a$ be the function on $\{a,\dots,a'\}$ with $(E-H_\theta)\psi_a=0$ on $I$, $\psi_a(a)=1$, $\psi_a(a')=0$; thus $\psi_a(x)=G_I(x,a+1)$ on $I$, and similarly $\psi_{a'}(x)=G_I(x,a'-1)$.
+
+\begin{lemma}\label{lem:open}
+Let $E$ be the energy of an admissible solution and $I\in\{I_S,I_L\}$.
+\begin{enumerate}
+\item $\|G_I\|\le e^{o(p)}$.
+\item For every $\rho>0$ there is $c>0$ with $|\psi_a(x)|\le e^{-cp}$ for all $x\in\{a,\dots,a'\}$ with $|x-a|\ge\rho p$; similarly for $\psi_{a'}$.
+\item $G_{I_S}(m_-+1,m_+-1)$ has modulus $e^{-Lp+o(p)}$.
+\end{enumerate}
+Statements (1) and (2) also hold, with the same uniformity, if the potential is changed on $I$ by at most $e^{-Lp+o(p)}$.
+\end{lemma}
+
+\begin{proof}
+\emph{The interior estimate.} Let $0<\rho<1/10$, let $y\in I$ be at distance at least $\rho p$ from both ends, and put $h=\lfloor\rho p/100\rfloor$, $w=\lfloor3h/4\rfloor$, $B_0=[-w,w]$, $B_1=[y-w,y+w]$. The blocks are disjoint. We look for sums $k=i+i'$ of distinct elements of $B_0\cup B_1$ with $k\equiv m\pmod Q$. Within $B_0$ there are none, since $p>2w$. If $i\in B_0$ and $i'\in B_1$, then $i+i'$ is within $2w$ of $y$, while $y-m$ is at distance at least $\rho p$ from $Q\Z$, by the choice of $y$. Within $B_1$ there is at most one such value $k$; in that case keep the sites of $B_1$ on the more numerous side of $k/2$. Trim the result to a set $F$ of $2h$ sites. Differences of distinct elements of $F$ are nonzero and less than $Q$ in modulus, so their $\varphi$ is at least $1/Q$. A sum $k\not\equiv m$ of distinct elements can be written $k=m+tQ+d$ with $0<|d|\le Q/2$ and $|t|\le3$, so $s(k)\ge\nm{d\alpha}-|t|\omega-s(m)\ge 1/(4Q)$. So all factors in Lemma~\ref{lem:interp} are at least $1/(CQ)=e^{-o(p)}$, and some $j\in F$ has $|\det(E-H_{J_h(j)})|\ge e^{L(2h-1)-o(p)}$. If $j\in B_0$, then \eqref{eq:green} applied to the admissible solution at $0$ gives $1\le e^{-Lh/4+o(p)}$, which is false. So $j\in B_1$, $J_h(j)\subset I$, and all entries of $G_{J_h(j)}$ are at most $e^{o(p)}$ while $|G_{J_h(j)}(y,j\pm(h-1))|\le e^{-Lh/4+o(p)}$. Consequently, if $(E-H_\theta)f=g$ on $I$ (values of $f$ at the ends being arbitrary), then
+\begin{equation}\label{eq:interior}
+ |f(y)|\le e^{o(p)}\sum_{z=j\pm h}e^{-L|y-z|}|f(z)|+e^{o(p)}\sum_{z\in J_h(j)}|g(z)|,
+\end{equation}
+with $h/4\le|y-z|\le7h/4$.
+
+\emph{The ends.} Each end $a$ is one of $0,m,Q,Q+m$. Correspondingly \phantomsection\label{nt:ga}let $g_a(x)$ be $u(x)$, $u(m-x)$, $u(x-Q)$, $u(Q+m-x)$, where $u$ is the admissible solution. Then $g_a(a)=1$, $|g_a|\le e^{o(p)}$ within $p/4$ of $a$, and $g_a$ solves the equation with a potential differing from $V(\theta+x\alpha)$ by $O(s(m)+\omega)=e^{-Lp+o(p)}$. Suppose $f$ vanishes at $a$, is bounded by $1$, $(E-H_\theta)f=g$ on $I$ with $|g|\le\varpi$, and $f$ is at most $e^{-c_0p}$ at distance about $p/4$ from $a$. Summing the differences of $W_x(f,g_a)$ from that point to $a$ shows that the value of $f$ next to $a$, which is $\pm W_a(f,g_a)$, is at most $e^{-c_1p}+e^{o(p)}\varpi$, with $c_1>0$ depending on $c_0$. Bounded one step transfer matrices then show $|f|\le e^{-c_1p/2}+e^{o(p)+c_1p/2}\varpi$ within $\rho'p$ of $a$, for a sufficiently small $\rho'>0$.
+
+(1) Suppose $\|G_I\|\ge e^{\gamma p}$ along a sequence of steps. There is $f$ on $I$, of norm one and vanishing at the ends, with $\|(E-H_I)f\|\le e^{-\gamma p}$. By \eqref{eq:interior} it is exponentially small at distance $\ge\rho p$ from the ends, for every $\rho$. By the previous paragraph it is exponentially small near the ends. Since $|I|\le Q=e^{o(p)}$, this contradicts $\|f\|=1$.
+
+(2) Now $\psi_a$ solves the equation on $I$ and $|\psi_a|\le e^{o(p)}$ by (1). So \eqref{eq:interior} gives the bound in the interior, and the argument at the zero end $a'$, with $g_{a'}$, gives it near $a'$.
+
+(3) By \eqref{eq:cramer} and \eqref{eq:detup}, the entry has modulus at least $e^{-Lp-o(p)}$. For the upper bound let $\Phi=\psi_a$ on $I_S$ and $d(x)=\min(|x-a|,|x-a'|)$. Fix $\gamma,\rho>0$ and let $K=\max_{a\le x\le a'}|\Phi(x)|e^{(L-\gamma)d(x)}$. By \eqref{eq:interior} with $g=0$, and since $d(y)\le d(z)+|y-z|$, the maximum cannot be attained where $d\ge\rho p$. Hence $K\le e^{L\rho p+o(p)}$. So $|\psi_a|$, and likewise $|\psi_{a'}|$, is at most $e^{-Lp/2+o(p)}$ at the two sites in the middle of $I_S$. The Wronskian $W_x(\psi_{a'},\psi_a)$ is constant and equals $\psi_{a'}(a+1)=G_{I_S}(a+1,a'-1)$ at $x=a$. Evaluate it in the middle.
+
+For the last statement of the lemma, (1) follows from the resolvent identity; and if $\tilde\psi_a$ belongs to the changed potential, then $\tilde\psi_a-\psi_a$ on $I$ is the changed Green function applied to the change of potential times $\psi_a$, which is $O(e^{-Lp+o(p)})$.
+\end{proof}
+
+\subsection{Reduced coefficients}\label{sec:reduced}
+For a phase $\vartheta$ near $\theta$ \raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:eta}}let $\mathfrak g_S(\vartheta)$ and $\mathfrak g_L(\vartheta)$ be the entries of $G_{I_S}$ and $G_{I_L}$ joining the first and the last site, computed with $H_\vartheta$. \phantomsection\label{nt:ax}For $x\in\{0,m\}$ let
+\[
+ a_x(\vartheta)=E-V(\vartheta+x\alpha)-G_{I_+}(x+1,x+1)-G_{I_-}(x-1,x-1),
+\]
+where $I_+$, $I_-$ are the translates of $I_S$ or $I_L$ adjacent to $x$ on the right and left. These are the diagonal coefficients obtained by eliminating the open intervals. By Lemma~\ref{lem:open} all of this is defined for $|\vartheta-\theta|\le(2b+3)\omega$.
+
+\begin{lemma}\label{lem:coef}
+\begin{enumerate}
+\item $|\mathfrak g_S(\theta)|=e^{-Lp+o(p)}$, $|\mathfrak g_L(\theta)|\le e^{-cp}$, and for $|\vartheta-\theta|\le(2b+3)\omega$ one has $\mathfrak g_\bullet(\vartheta)=\mathfrak g_\bullet(\theta)(1+O(e^{-\gamma p}))$, $\bullet\in\{S,L\}$. The first two derivatives of $a_0,a_m$ are bounded by $e^{o(p)}$, and $(\log|\mathfrak g_\bullet|)'$, $\mathfrak g_\bullet''/\mathfrak g_\bullet$ too.
+\item For $|\vartheta-\theta|\le(b+2)\omega$ one has $a_m(\vartheta)=a_0(-\vartheta-m\alpha)$.
+\item \phantomsection\label{nt:d}With $d=a_0'(\theta)$ one has $d=-\mathcal D+O(e^{-\gamma p})$, so $|d|=e^{o(p)}$.
+\item $a_m(\theta)-a_0(\theta)=b\xi d+O(\omega^2e^{o(p)})$ and $a_m'(\theta)=-d+O(\omega e^{o(p)})$.
+\item $a_0(\theta)=\mathfrak g_S(\theta)\,\mathsf c+O(|\mathfrak g_L(\theta)|e^{o(p)})$ and $a_m(\theta)=\mathfrak g_S(\theta)/\mathsf c+O(|\mathfrak g_L(\theta)|e^{o(p)})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) follows from Lemma~\ref{lem:open}, the formulas $\mathfrak g_\bullet=1/\det$, $(\log\det(E-H_I))'=-\tr(G_IV_\vartheta')$, $G_I'=G_IV_\vartheta'G_I$ (where $V_\vartheta'$ is the diagonal matrix of derivatives), $|I|\le Q=e^{o(p)}$, and $b=e^{o(p)}$. (2) is the invariance under $x\mapsto m-x$: this map preserves the set of removed sites, and $V(\vartheta+(m-x)\alpha)=V(-\vartheta-m\alpha+x\alpha)$; moreover $-\vartheta-m\alpha$ is within $(2b+3)\omega$ of $\theta$ modulo $1$.
+
+(3) Differentiating,
+\[
+ a_0'(\theta)=-\sum_xV'(\theta+x\alpha)\,\psi(x)^2,
+\]
+where $\psi$ equals $1$ at $0$, vanishes at the neighbouring removed sites, and solves the equation between them. On an adjacent interval with far end $a'$, $u-\psi=u(a')\psi_{a'}$. Lemma~\ref{lem:open}(2) (applied after translation) shows that $\psi=u+O(e^{-cp})$ on $|x|\le p/10$ and that $\psi$ is $O(e^{-cp})$ outside. There are at most $2Q=e^{o(p)}$ sites.
+
+(4) We have $-\theta-m\alpha\equiv\theta-\zeta+b\xi$. Use (2), Taylor's formula, $|\zeta|=s(n)\le\omega^2$, and $b=e^{o(p)}$.
+
+(5) The equation at $0$ reads $a_0u(0)=\mathfrak g_Su(m)+\mathfrak g_L^\ast u(x_\ast)$, where $\mathfrak g_L^\ast$ is the value of $\mathfrak g_L$ at $\theta$ or at $\theta-\xi$, according to the translate of $I_L$ adjacent to $0$, and $x_\ast$ is its other end; $|x_\ast|\le 2Q$. Similarly $a_mu(m)=\mathfrak g_Su(0)+\mathfrak g_L^{\ast\ast}u(y_\ast)$. Use (1) and Lemma~\ref{lem:prec}.
+\end{proof}
+
+\subsection{Curvature}\label{sec:curv}
+
+\begin{lemma}\label{lem:curv}
+$\displaystyle|\mathfrak g_S(\theta)\,\mathfrak g_L(\theta)|=\frac{d^2}{(2\pi Q)^2\lambda^Q}\bigl(1+O(e^{-\gamma p})\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha'=A_0/Q=\alpha-\xi/Q$ and choose $\theta'$ with $2\theta'+m\alpha'\in\Z$ and $|\theta'-\theta|\le s(m)+p\,\omega/Q$. On $|x|\le2Q$ the potentials $V(\theta'+x\alpha')$ and $V(\theta+x\alpha)$ differ by $e^{-Lp+o(p)}$. Mark with a hat the quantities of \S\ref{sec:reduced} computed with $\alpha'$; they are defined for $\vartheta$ near $\theta'$.
+
+Let $\Delta(\vartheta)=\det(E-H^{\rm per}_\vartheta)$, where $H^{\rm per}_\vartheta$ is the operator with frequency $\alpha'$ on the cycle $\Z/Q\Z$. A shift of $\vartheta$ by a multiple of $1/Q$ only relabels the sites cyclically, so $\Delta$ has period $1/Q$. It is a trigonometric polynomial of degree at most $Q$, and its top coefficients come from the product of the diagonal entries. Hence $\Delta(\vartheta)=\Delta_0\pm2\lambda^Q\cos2\pi Q\vartheta$ with $\Delta_0$ independent of $\vartheta$ (Chambers' relation). Since $2Q\theta'\in\Z$,
+\begin{equation}\label{eq:cham}
+ \Delta'(\theta')=0,\qquad|\Delta''(\theta')|=2(2\pi Q)^2\lambda^Q.
+\end{equation}
+On the other hand, removing the sites $0$ and $m$ of the cycle leaves copies of $I_S$ and $I_L$, and the Schur complement formula gives $\Delta=\Pi F$ with
+\[
+ \Pi=\frac1{\hat{\mathfrak g}_S\hat{\mathfrak g}_L},\qquad F=\hat a_0\hat a_m-(\hat{\mathfrak g}_S+\hat{\mathfrak g}_L)^2.
+\]
+The reflection $\vartheta\mapsto-\vartheta-m\alpha'$ fixes $\theta'$ modulo $1$. It preserves $\hat{\mathfrak g}_S,\hat{\mathfrak g}_L$ and exchanges $\hat a_0,\hat a_m$. Hence at $\theta'$: $\hat{\mathfrak g}_\bullet'=0$, so $\Pi'=0$; $\hat a_m=\hat a_0$, $\hat a_m'=-\hat a_0'$, $\hat a_m''=\hat a_0''$; so $F'=0$. Therefore
+\[
+ \frac{\Delta''}{\Pi}=\frac{\Pi''}{\Pi}F+F'',\qquad
+ F''=2\hat a_0\hat a_0''-2(\hat a_0')^2-2(\hat{\mathfrak g}_S+\hat{\mathfrak g}_L)(\hat{\mathfrak g}_S''+\hat{\mathfrak g}_L'').
+\]
+The two potentials differ by $e^{-Lp+o(p)}$, so Lemma~\ref{lem:open} applies to both. Since $(\log\det(E-H_I))'=-\tr(G_IV')$ along any change of the potential, $\hat{\mathfrak g}_\bullet(\theta')=\mathfrak g_\bullet(\theta)(1+O(e^{-\gamma p}))$. By the resolvent identity and Lemma~\ref{lem:coef}, $\hat a_0=a_0(\theta)+O(e^{-Lp+o(p)})=O(e^{-cp})$ at $\theta'$; also $\hat a_0'(\theta')=d+O(e^{-\gamma p})$, while $\hat a_0''$, $\Pi''/\Pi$ and $\hat{\mathfrak g}_\bullet''/\hat{\mathfrak g}_\bullet$ are $e^{o(p)}$. So $\Delta''/\Pi=-2d^2\bigl(1+O(e^{-\gamma p})\bigr)$. With \eqref{eq:cham} this gives $|\hat{\mathfrak g}_S\hat{\mathfrak g}_L|=d^2(2\pi Q)^{-2}\lambda^{-Q}(1+O(e^{-\gamma p}))$. Now replace $\hat{\mathfrak g}_\bullet(\theta')$ by $\mathfrak g_\bullet(\theta)$.
+\end{proof}
+
+\subsection{Proof of the reflection law}\label{sec:lawproof}
+
+\begin{proposition}\label{prop:law}
+For all large $j$ and every admissible $u$,
+\[
+ \frac{|u(n_j)|}{|1-u(n_j)^2|}=T_j\,|u(n_{j-1})|^{\varepsilon_j}\,\bigl(1+O(e^{-\gamma N_{j-1}})\bigr).
+\]
+In particular $u(n_j)\ne0$ and $u(n_j)^2\ne1$.
+\end{proposition}
+
+\begin{proof}
+Write $\mathfrak g_S,\mathfrak g_L$ for the values at $\theta$.
+
+\emph{1. The preceding value.} By Lemmas~\ref{lem:curv} and \ref{lem:coef}, $|\mathfrak g_L|\le e^{-LQ+Lp+o(p)}$, which is much smaller than $\omega^2$. Subtracting the two formulas in Lemma~\ref{lem:coef}(5) and comparing with (4) gives
+\begin{equation}\label{eq:split}
+ |\mathfrak g_S|\,|1-\mathsf c^2|=b\,\omega\,|\mathsf c\,d|\,\bigl(1+O(e^{-\gamma p})\bigr).
+\end{equation}
+In particular $|1-\mathsf c^2|=e^{o(p)}$.
+
+\emph{2. The chain.} \phantomsection\label{nt:J}Let $B=bQ+m_-=n-m_+$, let $O=\{x:m_+<x<B\}$ and $J=G_O(m_++1,B-1)$. The set $O$ is the union of $b$ translates of $I_L$, of $b-1$ translates of $I_S$, and of the sites $tQ+\{m_-,m_+\}$, $1\le t<b$. Eliminating the intervals leaves a block tridiagonal matrix of size $2(b-1)$ with diagonal blocks
+\[
+ C_t=\begin{pmatrix}a_0(\theta+t\xi)&-\mathfrak g_S(\theta+t\xi)\\-\mathfrak g_S(\theta+t\xi)&a_m(\theta+t\xi)\end{pmatrix}
+\]
+(the order of the two sites depends on $\varepsilon$), and neighbouring blocks are linked by an entry $-\mathfrak g_L(\theta+t\xi)$. By Lemma~\ref{lem:coef}(1) and (4),
+\[
+ a_0(\theta+t\xi)=a_0+t\xi d+O(\omega^2e^{o(p)}),\qquad a_m(\theta+t\xi)=a_m-t\xi d+O(\omega^2e^{o(p)}),
+\]
+where $a_0,a_m$ are the values at $\theta$. These are $O(\omega e^{o(p)})$, and $a_0a_m-\mathfrak g_S^2=O(|\mathfrak g_S\mathfrak g_L|e^{o(p)})$ is negligible by Lemma~\ref{lem:coef}(5). Since $(\log|\mathfrak g_S|)'$ is bounded by $e^{o(p)}$, we also have $\mathfrak g_S(\theta+t\xi)^2=\mathfrak g_S^2+O(\omega^3e^{o(p)})$. Using also $a_m-a_0=b\xi d+O(\omega^2e^{o(p)})$ we get
+\[
+ \det C_t=t(b-t)\,\xi^2d^2+O(\omega^3e^{o(p)}),\qquad 1\le t<b.
+\]
+Thus $C_t$ is invertible with $\|C_t^{-1}\|\le\omega^{-1}e^{o(p)}$. The links contribute to the determinant a factor $1+O(b\,|\mathfrak g_L|\omega^{-1}e^{o(p)})$, which is exponentially close to $1$. Since $\det(E-H_O)$ is the product of the determinants of the intervals and of the reduced matrix, and $J=1/\det(E-H_O)$,
+\[
+ |J|=\frac{|\mathfrak g_L|^b\,|\mathfrak g_S|^{b-1}}{((b-1)!)^2\,(\omega|d|)^{2b-2}}\bigl(1+O(e^{-\gamma p})\bigr).
+\]
+For $b=1$ this is just $J=\mathfrak g_L$. Inserting Lemma~\ref{lem:curv} and then \eqref{eq:split},
+\begin{equation}\label{eq:J}
+ |J|=\frac{|d|\,|1-\mathsf c^2|}{(2\pi Q)^{2b}\lambda^{bQ}\,b\,((b-1)!)^2\,\omega^{2b-1}\,|\mathsf c|}\bigl(1+O(e^{-\gamma p})\bigr)=\frac{T_j\,s(n)\,|d|\,|1-\mathsf c^2|}{|\mathsf c|}\bigl(1+O(e^{-\gamma p})\bigr).
+\end{equation}
+Here $bQ\,p/Q=bp=o(n)$, so $\log|J|=-LbQ+o(n)=-Ln+o(n)$.
+
+\emph{3. An exact identity.} Let $w(x)=G_O(x,m_++1)$ and $\tilde w(x)=G_O(x,B-1)$ on $O$, extended by $w(m_+)=1$, $w(B)=0$, $\tilde w(m_+)=0$, $\tilde w(B)=1$. Let $g(x)=u(n-x)$ and $\chi=\chi_j$. Then $u=u(m_+)w+u(B)\tilde w$, while by \eqref{eq:green} $g=g(m_+)w+g(B)\tilde w+G_O(\chi g)$, where $g(m_+)=u(B)$ and $g(B)=u(m_+)$. Computing $W_{m_+}(u,g)$ from these at $m_+$ and $m_++1$, and also from \eqref{eq:wr} starting at $-3n$, gives
+\begin{equation}\label{eq:identity}
+\begin{aligned}
+ J\bigl(u(B)^2-u(m_+)^2\bigr)={}&W_{-3n}(u,g)+\sum_{-3n<x\le m_+}\chi(x)u(x)g(x)\\
+ &+u(m_+)\sum_{m_+<x<B}\chi(x)w(x)g(x).
+\end{aligned}
+\end{equation}
+
+\emph{4. The right side.} We have $\chi(x)=-\zeta V'(\theta+x\alpha)+O(\zeta^2)$ and $|\zeta|=s(n)=e^{-Ln+o(n)}$. By Lemma~\ref{lem:atres}(1), $|W_{-3n}|\le e^{-5Ln}$. By Lemma~\ref{lem:compare}, $g=\mathsf c_nu+O(e^{-0.8Ln})$ on $|x|\le n/10$. For $-3n\le x<-n/10$, $u(x)=O(e^{-cn})$ by Lemma~\ref{lem:atres}. For $n/10<x<B$, $w(x)=O(e^{-cn})$: indeed $w(B)=0$ and $w(B-1)=J$, so the transfer bound gives $|w(x)|\le|J|e^{L(B-x)+o(n)}\le e^{-Lx+o(n)}$. For $m_+<x\le n/10$, similarly $|\tilde w(x)|\le|J|e^{L(x-m_+)+o(n)}\le e^{-0.8Ln}$, so $u(m_+)w(x)=u(x)+O(e^{-0.7Ln})$. Altogether the right side of \eqref{eq:identity} equals $\zeta\,\bigl(\mathsf c_n\mathcal S+O(e^{-cn})\bigr)$, where
+\[
+ \mathcal S=-\sum_{|x|\le n/10}V'(\theta+x\alpha)u(x)^2.
+\]
+
+\emph{5. The sum $\mathcal S$.} Outside $|x|\le p/10$ and $|x-m|\le p/10$ the terms add up to $O(e^{-cp})$, by Lemma~\ref{lem:atres}: use part (1) at step $j-1$ for $|x|\le2p$, and part (2) for $2p<|x|\le n/10$. In the second window put $x=m-y$; then $u(m-y)=\mathsf cu(y)+O(e^{-0.8Lp})$ and $V'(\theta+(m-y)\alpha)=-V'(\theta+y\alpha)+O(s(m))$. Hence $\mathcal S=-(1-\mathsf c^2)\mathcal D+O(e^{-\gamma p})=(1-\mathsf c^2)d\,(1+O(e^{-\gamma p}))$, and $|\mathcal S|=e^{o(p)}$.
+
+\emph{6. Conclusion.} On the left of \eqref{eq:identity}, $u(B)=g(m_+)=\mathsf c_nu(m_+)+O(e^{-0.8Ln})$. Put $F=J\,u(m_+)^2/(\zeta\mathcal S)$. By \eqref{eq:J}, $|F|=T_j\,u(m_+)^2|\mathsf c|^{-1}(1+O(e^{-\gamma p}))$; moreover $|F|=e^{o(n)}$ and $|F|^{-1}=e^{o(n)}$. Dividing \eqref{eq:identity} by $\zeta\mathcal S$ we obtain
+\[
+ F\,(\mathsf c_n^2-1)=\mathsf c_n\bigl(1+O(e^{-cn})\bigr)+O(e^{-cn}).
+\]
+If $|\mathsf c_n|\le1/2$, this forces $|\mathsf c_n|\ge|F|/4$, so in all cases the last error is $\mathsf c_nO(e^{-c'n})$. Hence $\mathsf c_n\ne0$, $\mathsf c_n^2\ne1$ and $|\mathsf c_n|/|1-\mathsf c_n^2|=|F|(1+O(e^{-c'n}))$. Finally $u(m_+)^2/|\mathsf c|$ equals $|\mathsf c|$ if $m>0$ (then $m_+=m$) and $1/|\mathsf c|$ if $m<0$ (then $m_+=0$).
+\end{proof}
+
+\section{The products of small divisors}\label{sec:products}
+
+\begin{proposition}\label{prop:products}
+$A(n_j)=T_j\,A(n_{j-1})^{\varepsilon_j}\bigl(1+O(e^{-\gamma N_{j-1}})\bigr)$, and $\log A(n_j)=o(N_j)$.
+\end{proposition}
+
+\begin{proof}
+The second assertion follows from Lemma~\ref{lem:sines}: in $C^{\sgn n_j}_{n}$, $n=N_j$, all factors together contribute $e^{o(n)}$, apart from $\varphi(2\theta+n_j\alpha)=e^{-Ln+o(n)}$.
+
+For the first, use the notation of \S\ref{sec:step} and \phantomsection\label{nt:fi}put $f_i=\varphi(i\alpha)$, $P_v=\prod_{i=1}^vf_i$. For $k\in\{n,m\}$, the last phase factor of $C^{\sgn k}_{|k|}$ is $2\pi s(k)(1+O(s(k)^2))$, and in the others $2\theta$ may be replaced by $-k\alpha$, with a relative error $O(e^{-\gamma p})$ in the product. Indeed for $k=m$ the distances $\nm{i\alpha}$, $i<p<Q$, are at least $1/(2Q)$, and for $k=n$ the distances $\nm{i\alpha}$, $i<n$, are at least $\omega$. Hence
+\begin{equation}\label{eq:Ck}
+ C^{\sgn k}_{|k|}=2\pi s(k)\,f_{|k|}\,P_{|k|-1}^2\,\bigl(1+O(e^{-\gamma p})\bigr).
+\end{equation}
+Also $f_n=f_p(1+O(e^{-\gamma p}))$, because $n\alpha\equiv m\alpha+b\xi$, and $s(m)=b\omega(1+O(e^{-cn}))$.
+
+In a product $\prod f_i$ over indices $i\le bQ+p$ which are not multiples of $Q$, $\alpha$ may be replaced by $A_0/Q$, with relative error $O(e^{-\gamma p})$. Over a full set of nonzero residues this product is $\prod_{r=1}^{Q-1}2\sin(\pi r/Q)=Q$. On the other hand $f_{tQ}=2\pi t\omega(1+O((t\omega)^2))$.
+
+If $m=p>0$, the interval $\{p,\dots,p+bQ-1\}$ contains every residue $b$ times, so $P_{n-1}/P_{p-1}=Q^b(2\pi\omega)^bb!$ up to the stated error. By \eqref{eq:Ck},
+\[
+ \frac{C^+_n}{C^+_p}=\frac{s(n)}{b\omega}\bigl(Q^b(2\pi\omega)^bb!\bigr)^2\bigl(1+O(e^{-\gamma p})\bigr).
+\]
+Since $(b!)^2/b=b((b-1)!)^2$, this gives $A(n)/A(m)=T_j(1+O(e^{-\gamma p}))$.
+
+If $m=-p<0$, then $n=bQ-p$, and $\prod_{i=n}^{bQ-1}f_i=\prod_{i=1}^pf_{bQ-i}=P_p$ up to the same error. So $P_{n-1}P_{p}$ equals the product of $f_i$ over $1\le i<bQ$, which is $Q^b(2\pi\omega)^{b-1}(b-1)!$. By \eqref{eq:Ck},
+\[
+ C^+_nC^-_p=(2\pi)^2s(n)\,b\omega\,\bigl(Q^b(2\pi\omega)^{b-1}(b-1)!\bigr)^2\bigl(1+O(e^{-\gamma p})\bigr),
+\]
+and therefore $A(n)A(m)=T_j(1+O(e^{-\gamma p}))$.
+\end{proof}
+
+\begin{lemma}\label{lem:sum}
+If $\sum_jA(n_j)^2<\infty$, then $\sum_{k\in\Z}A(k)^2<\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $|k|=N$ be large with $A(k)^2>e^{-LN}$, and let $\tau=\sgn k$. By Lemma~\ref{lem:sines}, $C^\tau_N\ge e^{-o(N)}\min_{1\le i\le N}\varphi(2\theta+\tau i\alpha)$. Hence there is $v_0\in\{1,\dots,N\}$ with $r(\tau v_0)\ge LN/2-o(N)$. Then $v_0\to\infty$ as $N\to\infty$, and since $\delta=L$ we get $v_0\ge N/3$. So $r(\tau v_0)$ is of linear size in $v_0$, and Lemma~\ref{lem:arith}(3) shows $\tau v_0=n_i$ for some $i$. Thus $|k|=N_i+v$ with $0\le v\le 2N_i$. For all such $v$,
+\begin{equation}\label{eq:shift}
+ A(n_i+\tau v)=A(n_i)\,A(-\tau v)\,\bigl(1+O(e^{-cN_i})\bigr),\qquad\tau=\sgn n_i .
+\end{equation}
+Indeed $2\theta+n_i\alpha\equiv\zeta_i$ with $|\zeta_i|=e^{-LN_i+o(N_i)}$, so $\varphi((N_i+l)\alpha)=\varphi(2\theta-\tau l\alpha-\zeta_i)$ and $\varphi(2\theta+\tau(N_i+l)\alpha)=\varphi(l\alpha+\tau\zeta_i)$. For $1\le l\le2N_i$ the distances $\nm{l\alpha}$ and $\nm{2\theta-\tau l\alpha}\ge\nm{(N_i+l)\alpha}-|\zeta_i|$ are at least $e^{-o(N_i)}$, so $\zeta_i$ may be dropped. Multiplying over $l\le v$ gives $C^\tau_{N_i+v}=C^\tau_{N_i}C^{-\tau}_v(1+O(e^{-cN_i}))$, which is \eqref{eq:shift}.
+
+Let $\Lambda(K)=\sum_{|k|\le K}A(k)^2$. Each large $|k|\le K$ with $A(k)^2>e^{-L|k|}$ is of the form just described, and $|\tau v|\le K$. So for every $i_0$,
+\[
+ \Lambda(K)\le C(i_0)+2\Bigl(\sum_{i\ge i_0}A(n_i)^2\Bigr)\Lambda(K),
+\]
+where $C(i_0)$ does not depend on $K$; it absorbs the terms with $A(k)^2\le e^{-L|k|}$, the bounded $|k|$ and the $|k|\le 3N_{i_0}$. Choose $i_0$ with $\sum_{i\ge i_0}A(n_i)^2\le1/4$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{Spectral measure}\label{sec:measure}
+Let $\mu$ be the spectral measure of $H_\theta$ and the unit vector $\delta_0$, \raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:mu}}and let $u_E(x)$ be the density with respect to $\mu$ of the measure $\mathcal B\mapsto\langle\delta_x,1_{\mathcal B}(H_\theta)\delta_0\rangle$. For $\mu$-almost every $E$, $u_E$ is a real solution with $u_E(0)=1$ and $E\in\sigma$. Moreover $\int u_E(x)^2\,d\mu\le1$ for every $x$, hence $\int\kappa(u_E)^2\,d\mu\le C$ and
+\begin{equation}\label{eq:cheb}
+ \mu\{E:\kappa(u_E)>t\}\le Ct^{-2}.
+\end{equation}
+For finitely supported real $f$ and bounded Borel $g$,
+\begin{equation}\label{eq:rep}
+ \langle\delta_0,g(H_\theta)f\rangle=\int g(F)\,\Phi_f(F)\,d\mu(F),\quad\Phi_f(F)=\sum_xf(x)u_F(x),\quad\|\Phi_f\|_{L^2(\mu)}\le\|f\|.
+\end{equation}
+\phantomsection\label{nt:Gj}Let $\mathcal G_j=\{E:\kappa(u_E)\le N_j^{10}\}$; here and below only energies in the full measure set just described are considered. The sets $\mathcal G_j$ increase with $j$, $\mu(\mathcal G_j^{\rm c})\le CN_j^{-20}$, and $u_E$ is admissible at step $j$ for $E\in\mathcal G_{j-1}$. \phantomsection\label{nt:Mj}Let $M_j(E)=\sum_{|x|\le2N_j}u_E(x)^2$. On $\mathcal G_j$ we have $1\le M_j\le CN_j^{23}$.
+
+\subsection{The spectral measure of small intervals}\label{sec:mass}
+
+\begin{lemma}\label{lem:mass}
+For all large $j$, all $E\in\mathcal G_j$ and $e^{-3LN_{j+1}/4}\le r\le e^{-2LN_j}$,
+\[
+ \mu([E-r,E+r])\,M_j(E)=1+O(N_j^{-7}).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N=N_j$, $R=N_{j+1}$, $\mathcal I=[E-r,E+r]$.
+
+\emph{Lower bound.} Let $f=u_E$ on $|x|\le T=\lfloor R/2\rfloor$ and $0$ elsewhere. By Lemma~\ref{lem:atres}(2) (at step $j+1$), $\|f\|^2=M_j(E)+O(e^{-cN})$. Since $f(0)=1$, \eqref{eq:rep} gives $\int\Phi_f\,d\mu=1$. By summation by parts, $(F-E)\Phi_f(F)$ consists of four products $u_E(\cdot)u_F(\cdot)$ at the two ends of $[-T,T]$. If $\kappa(u_F)\le R^{30}$, Lemma~\ref{lem:atres}(1) at step $j+1$ shows that this is at most $e^{-LR+o(R)}$; so $|\Phi_f(F)|\le e^{-LR/5}$ if moreover $F\notin\mathcal I$. The energies with $\kappa(u_F)>R^{30}$ contribute to $\int|\Phi_f|d\mu$ at most $\|f\|\,\mu\{\kappa>R^{30}\}^{1/2}\le CN^{12}R^{-30}$. Hence $\int_{\mathcal I}\Phi_f\,d\mu=1+O(N^{-18})$, and by Cauchy's inequality the left side is at most $\mu(\mathcal I)^{1/2}\|f\|$.
+
+\emph{Upper bound.} Let $\mathfrak m=\mu(\mathcal I)$ and $v=1_{\mathcal I}(H_\theta)\delta_0$. Then $v(0)=\mathfrak m$, $\|v\|^2=\mathfrak m\le1$ and $\|(H_\theta-E)v\|\le r$. The Wronskian $W_x(u_E,v)$ at $x=-3N$ is $O(e^{-2LN})$ by Lemma~\ref{lem:atres}(1); summing its differences up to $0$ gives $|W_0(u_E,v)|\le e^{o(N)}(r+e^{-2LN})$. The function $f=v-\mathfrak m u_E$ has $f(0)=0$, $|f(1)|=|W_0(u_E,v)|$ and $(E-H_\theta)f=(E-H_\theta)v$. The transfer bound gives $|f(x)|\le e^{-LN/2+o(N)}$ for $|x|\le 3N/2$. Let $M''=\sum_{|x|\le3N/2}u_E^2$; by Lemma~\ref{lem:atres}(1), $M''=M_j(E)+O(e^{-cN})$. Then $\mathfrak m\sqrt{M''}\le\|v\|+\bigl(\sum_{|x|\le3N/2}f^2\bigr)^{1/2}\le\sqrt{\mathfrak m}+e^{-cN}$, so $(\mathfrak mM'')^2\le\mathfrak mM''+e^{-c'N}$, whence $\mathfrak mM''\le1+e^{-c'N}$.
+\end{proof}
+
+\begin{lemma}\label{lem:rec}
+Let $u=u_E$ with $E\in\mathcal G_{j-1}$, and $X_j=u(n_j)^2$. Then
+\[
+ M_j(E)=(1+X_j)\,M_{j-1}(E)\,\bigl(1+O(e^{-cN_{j-1}})\bigr).
+\]
+Moreover, $u$ differs on $[-2N_j,2N_j]$ from $v+u(n_j)\check v$ by $O(e^{-cN_{j-1}})$ in $\ell^2$, where $v=u\,1_{[-N_j/10,N_j/10]}$ and $\check v(x)=v(n_j-x)$, and $\|v\|^2=M_{j-1}(E)+O(e^{-cN_{j-1}})$.
+\end{lemma}
+
+\begin{proof}
+On $2N_{j-1}<|x|\le N_j/10$, use Lemma~\ref{lem:atres}(2); this gives the formula for $\|v\|^2$. On $|x-n_j|\le N_j/10$, use Lemma~\ref{lem:compare} with $x=n_j-y$. Elsewhere in $[-2N_j,2N_j]$, use Lemma~\ref{lem:atres}(1). Since $v$ and $\check v$ have disjoint supports and equal norms, and $\|v\|\ge1$, the formula for $M_j$ follows.
+\end{proof}
+
+\subsection{The averaged law}\label{sec:average}
+For $\mu$-almost \raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:XY}}every $E$ put
+\[
+ X_j=u_E(n_j)^2,\qquad a_j=A(n_j)^2,\qquad Y_j=X_j/a_j .
+\]
+By Propositions~\ref{prop:law} and \ref{prop:products}, for $E\in\mathcal G_{j-1}$ the numbers $Y_{j-1},Y_j$ are positive and
+\begin{equation}\label{eq:law}
+ \frac{X_j}{(1-X_j)^2}=a_jY_{j-1}^{\varepsilon_j}(1+e_j'),\qquad
+ \frac{Y_j}{(1-X_j)^2}=Y_{j-1}^{\varepsilon_j}(1+e_j'),\qquad e_j'=O(e^{-\gamma N_{j-1}}).
+\end{equation}
+\phantomsection\label{nt:ft}For $t>0$ let $f_t(y)=y/(t+y)$ for $y\in[0,\infty]$, with $f_t(\infty)=1$.
+
+\begin{proposition}\label{prop:average}
+For all large $j$ and all $t>0$,
+\[
+ \int f_t(Y_j)\,d\mu=\frac1{1+ta_j}\int f_{t'}\bigl(Y_{j-1}^{\varepsilon_j}\bigr)\,d\mu+O(N_{j-1}^{-7}),\qquad t'=\frac t{(1+ta_j)^2},
+\]
+with an error independent of $t$.
+\end{proposition}
+
+\begin{proof}
+Let $p=N_{j-1}$, $n=N_j$, $\mathcal G=\mathcal G_{j-1}$ and $\tau=ta_j$, so that $f_t(Y_j)=f_\tau(X_j)$. For $z>0$ let $y\in(0,1)$ be the root of $y/(1-y)^2=z$; the other root is $1/y$. Define
+\[
+ \Phi_\tau(z)=\frac{f_\tau(y)}{1+y}+\frac{f_\tau(1/y)}{1+1/y}=\frac1{1+\tau}\,f_{\tau/(1+\tau)^2}(z),
+\]
+the second equality by direct computation from $y+1/y=2+1/z$. Note $f_{\tau/(1+\tau)^2}(a_jY_{j-1}^{\varepsilon_j})=f_{t'}(Y_{j-1}^{\varepsilon_j})$, and that $f_s$ and $\Phi_\tau$ are Lipschitz in the logarithm of their argument with constant at most $1/4$. So we have to show that $\int(f_\tau(X_j)-\Phi_\tau(z))\,d\mu=O(p^{-7})$ with $z=a_jY_{j-1}^{\varepsilon_j}$.
+
+\emph{Parents.} Let $\mathsf r_1=e^{-Ln/2}$ and take points $E_i\in\mathcal G$, pairwise more than $\mathsf r_1$ apart, maximal with this property. The intervals $[E_i-\mathsf r_1,E_i+\mathsf r_1]$ cover $\mathcal G$, and those of radius $\mathsf r_1/3$ are disjoint. Choose disjoint Borel sets $\mathcal P_i$, between the interval of radius $\mathsf r_1/3$ and that of radius $\mathsf r_1$, with the same union as the larger intervals. By Lemma~\ref{lem:mass} at step $j-1$,
+\begin{equation}\label{eq:parent}
+ \mu(\mathcal P_i)\ge(1-Cp^{-7})/M_{j-1}(E_i).
+\end{equation}
+Let $E\in\mathcal P_i\cap\mathcal G$. The Wronskian $W_x(u_E,u_{E_i})$ is $e^{-Ln/2+o(n)}$ at $x=-\lfloor n/2\rfloor$ by Lemma~\ref{lem:atres}(2), hence also at $x=0$. So $u_E-u_{E_i}=O(e^{-Ln/4})$ on $|x|\le n/10$. Consequently $Y_{j-1}$, $M_{j-1}$ and $z$ at $E$ agree with their values at $E_i$ up to factors $1+O(e^{-cn})$. Let $z_i=a_jY_{j-1}(E_i)^{\varepsilon_j}$ and $y_i$ the corresponding small root. By \eqref{eq:law}, at every $E\in\mathcal P_i\cap\mathcal G$ the number $X_j$ equals $y_i$ or $1/y_i$ up to a factor $1+O(e^{-\gamma p})$.
+
+\emph{Children.} Let $\mathsf r_2=e^{-2Ln}$ and take points $F_s$ of $\mathcal P_i\cap\mathcal G$, pairwise more than $\mathsf r_2$ apart, maximal with this property. If $E\in\mathcal P_i\cap\mathcal G$ and $|E-F_s|\le \mathsf r_2$, then the Wronskian argument from $x=-3n$ gives $u_E(n)-u_{F_s}(n)=O(e^{-cn})$, so $X_j(E)=X_j(F_s)(1+O(e^{-c'n}))$, as $\log X_j=o(n)$.
+
+There are at most two points $F_s$. Indeed \phantomsection\label{nt:fs}let $f_s=u_{F_s}$ on $|x|\le\lfloor N_{j+1}/2\rfloor$. As in the proof of Lemma~\ref{lem:mass}, $|(F_s-F_t)\langle f_s,f_t\rangle|\le e^{-LN_{j+1}+o(N_{j+1})}$, so $|\langle f_s,f_t\rangle|\le e^{-LN_{j+1}/2}$ for $s\ne t$. By Lemma~\ref{lem:rec}, Lemma~\ref{lem:atres}(2) at step $j+1$ and the agreement with $u_{E_i}$ just shown, $f_s=v+u_{F_s}(n_j)\check v+O(e^{-cp})$, where now $v=u_{E_i}1_{[-n/10,n/10]}$. So the normalized vectors $f_s/\|f_s\|$ are, up to $O(e^{-cp})$, the unit vectors
+\[
+ \bigl(\hat v+\mathsf c_s\hat v^{\vee}\bigr)/\sqrt{1+\mathsf c_s^2},\qquad \mathsf c_s=u_{F_s}(n_j),
+\]
+in the plane spanned by the orthonormal vectors $\hat v=v/\|v\|$, $\hat v^\vee=\check v/\|v\|$. Three almost orthogonal unit vectors cannot lie close to a plane. Hence there are at most two. If there are two, then
+\[
+ \frac{|1+\mathsf c_1\mathsf c_2|}{\sqrt{(1+\mathsf c_1^2)(1+\mathsf c_2^2)}}=O(e^{-cp}).
+\]
+Suppose both $\mathsf c_1^2$ and $\mathsf c_2^2$ agree with the same root $x$ up to $1+O(e^{-\gamma p})$. Then the left side is $(1\pm x)/(1+x)+O(e^{-\gamma p})$, so the sign is negative and $x=1+O(e^{-\gamma' p})$; but then $y_i$ and $1/y_i$ are both equal to $x$ up to that accuracy. In every case we may therefore label the children by \emph{different} members $x_s$ of $\{y_i,1/y_i\}$ with $X_j(F_s)=x_s(1+O(e^{-\gamma p}))$.
+
+\emph{Summation.} By Lemma~\ref{lem:mass} at step $j$ and Lemma~\ref{lem:rec},
+\[
+ \mu([F_s-\mathsf r_2,F_s+\mathsf r_2])\le\frac{1+Cp^{-7}}{(1+x_s)\,M_{j-1}(E_i)}.
+\]
+On the intersection of this interval with $\mathcal P_i\cap\mathcal G$ we have $f_\tau(X_j)=f_\tau(x_s)+O(e^{-\gamma p})$. Summing over the at most two children, adding the missing term if there is only one, and using $\sum_{x\in\{y_i,1/y_i\}}(1+x)^{-1}=1$ and \eqref{eq:parent},
+\[
+ \int_{\mathcal P_i\cap\mathcal G}f_\tau(X_j)\,d\mu\le\frac{\Phi_\tau(z_i)+Cp^{-7}}{M_{j-1}(E_i)}\le\mu(\mathcal P_i)\bigl(\Phi_\tau(z_i)+C'p^{-7}\bigr).
+\]
+Since $\sum_i\mu(\mathcal P_i)\le1$, $\sum_i\mu(\mathcal P_i\setminus\mathcal G)\le\mu(\mathcal G^{\rm c})$ and $\Phi_\tau(z)=\Phi_\tau(z_i)+O(e^{-cn})$ on $\mathcal P_i\cap\mathcal G$, summation over $i$ gives
+\[
+ \int_{\mathcal G}f_\tau(X_j)\,d\mu\le\int_{\mathcal G}\Phi_\tau(z)\,d\mu+Cp^{-7}.
+\]
+The same argument applies to $1-f_\tau$, with $1-\Phi_\tau$ in place of $\Phi_\tau$. Adding the two inequalities gives $\mu(\mathcal G)$ on the left and $\mu(\mathcal G)+2Cp^{-7}$ on the right, so both hold up to $2Cp^{-7}$ as equalities. Finally $\mu(\mathcal G^{\rm c})=O(p^{-20})$.
+\end{proof}
+
+\subsection{The divergent case}\label{sec:div}
+We first note that the hypotheses are invariant under translation. If $\theta$ is replaced by $\theta+\alpha$, then \eqref{eq:hyp} holds with $n_j-2$ in place of $n_j$. For large $j$ the numbers $b_j,Q_j,\omega_j,\varepsilon_j$ and $\nm{2\theta+n_j\alpha}$, and hence $T_j$, are unchanged. So by Proposition~\ref{prop:products} the logarithm of the ratio $a_j'/a_j$ of the new and old values satisfies $\log(a'_j/a_j)=\varepsilon_j\log(a'_{j-1}/a_{j-1})+O(e^{-\gamma N_{j-1}})$. Therefore
+\begin{equation}\label{eq:transl}
+ a'_j/a_j\ \text{is bounded above and below.}
+\end{equation}
+
+The next paragraph does not use divergence; it also proves part (4) of Theorem~\ref{thm:main}. Let $u$ be an eigenfunction of $H_\theta$; eigenvalues are simple, so we may take $u$ real. Then $u(0)$ or $u(1)$ is not zero. Suppose first that $u(0)\ne0$, and normalize $u(0)=1$. For large $j$, $u$ is admissible, so \eqref{eq:law} holds with $X_j=u(n_j)^2$, and $\sum_jX_j\le\|u\|^2<\infty$. Hence
+\[
+ |\log Y_j|\le|\log Y_{j-1}|+2|\log(1-X_j)|+C|e_j'|,
+\]
+and the increments are summable. So $\log Y_j$ is bounded. This proves (4) of Theorem~\ref{thm:main}, and it shows $\sum_ja_j<\infty$. If $u(0)=0$, apply the same to $u(\cdot+1)$ and the phase $\theta+\alpha$, and use \eqref{eq:transl}. Consequently, if $\sum_ja_j=\infty$, there are no eigenvalues.
+
+The spectral measure $\mu$ is singular: by \eqref{eq:cheb} and Borel--Cantelli, $\mu$-almost every $E$ lies in $\mathcal G_j$ for large $j$, and then by Lemma~\ref{lem:mass}, with $r_j=e^{-2LN_j}$,
+\[
+ \frac{\mu([E-r_j,E+r_j])}{2r_j}\ge\frac{e^{2LN_j}}{4M_j(E)}\to\infty.
+\]
+The same holds for the spectral measure of $\delta_1$, by translation. Since $\{\delta_0,\delta_1\}$ is cyclic for $H_\theta$, there is no absolutely continuous spectrum. This proves (2) of Theorem~\ref{thm:main}, given (3).
+
+\subsection{The convergent case}\label{sec:conv-case}
+Assume $\sum_ja_j<\infty$. \raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:Uj}}Put $U_j(t)=\int f_t(Y_j)\,d\mu$.
+
+\emph{Tightness.} We show that for every $\nu>0$ there is $T$ with $\mu\{|\log Y_j|>T\}\le\nu$ for all large $j$. Proposition~\ref{prop:average} reads $U_j(t)=(1+ta_j)^{-1}U^*(t)+O(N_{j-1}^{-7})$, where $t'=t/(1+ta_j)^2$, and $U^*(t)=U_{j-1}(t')$ if $\varepsilon_j=1$, and $U^*(t)=1-U_{j-1}(1/t')$ if $\varepsilon_j=-1$, because $f_{t'}(1/y)=1-f_{1/t'}(y)$. Suppose that for all $t>0$
+\[
+ U_{j-1}(t)\le\frac C{\sqrt t}+\varrho,\qquad1-U_{j-1}(t)\le C\sqrt t+\varrho,
+\]
+with $C\ge1$. In both cases $U^*(t)\le C/\sqrt{t'}+\varrho$ and $1-U^*(t)\le C\sqrt{t'}+\varrho$. Since $(1+ta_j)^{-1}t'^{-1/2}=t^{-1/2}$,
+\[
+ U_j(t)\le\frac C{\sqrt t}+\varrho+CN_{j-1}^{-7}.
+\]
+Since $1-U_j(t)\le\frac{ta_j}{1+ta_j}+\frac{1-U^*(t)}{1+ta_j}+CN_{j-1}^{-7}$, we get for $t\le1$
+\[
+ 1-U_j(t)\le(C+a_j)\sqrt t+\varrho+CN_{j-1}^{-7},
+\]
+and for $t>1$ this is trivial. So the two bounds propagate, with $C$ increased by $a_j$ and $\varrho$ by $CN_{j-1}^{-7}$. Both increments are summable. Choose $k$ large, so that the sums of all later increments are small and $\mu(\mathcal G_{k-1}^{\rm c})$ is small. On $\mathcal G_{k-1}$, $Y_k$ is finite and positive, so $|\log Y_k|\le T_0$ outside a set of small measure; hence the two bounds hold at $j=k$ with $C=e^{T_0}$ and $\varrho\le\nu/16$. They then hold for all $j\ge k$ with $C\le C_*=e^{T_0}+1$ and $\varrho\le\nu/8$. Since $\mu\{Y_j\ge t\}\le 2U_j(t)$ and $\mu\{Y_j\le t\}\le2(1-U_j(t))$, the claim follows.
+
+\emph{The large root is taken finitely often.} Fix $\nu$ and $T$ as above and let $k$ be large. Put $\Omega_k=\mathcal G_{k-1}\cap\{|\log Y_k|\le T\}$, and for $i>k$ let $\Lambda_i$ be the set of $E\in\mathcal G_{i-1}$ with $|\log Y_{i-1}|\le T+1$ and $X_i\ge1$. On $\Lambda_i$, \eqref{eq:law} shows that $X_i/(1-X_i)^2=z\le 2e^{T+1}a_i$. The function $x/(1-x)^2$ takes equal values at $x$ and $1/x$; so $1/X_i\le z$. Since $\int X_i\,d\mu\le1$,
+\[
+ \mu(\Lambda_i)\le 2e^{T+1}a_i .
+\]
+Let $E\in\Omega_k\setminus\bigcup_{i>k}\Lambda_i$. By induction on $i>k$, $|\log Y_i|\le T+1$ and $X_i<1$: if this holds up to $i-1$, then $X_i<1$ since $E\notin\Lambda_i$, hence $X_i\le z\le 2e^{T+1}a_i$, and by \eqref{eq:law}
+\[
+ |\log Y_i|\le T+\sum_{k<l\le i}\bigl(2|\log(1-X_l)|+C|e_l'|\bigr)\le T+1,
+\]
+since $\sum_{l>k}a_l$ is small. Therefore $\sum_iX_i<\infty$ on this set, whose measure is at least $1-\nu-\mu(\mathcal G_{k-1}^{\rm c})-2e^{T+1}\sum_{i>k}a_i$. Letting $k\to\infty$ with $T$ fixed, and then $\nu\to0$, we see that $\sum_iX_i<\infty$ for $\mu$-almost every $E$.
+
+\emph{Conclusion.} For such $E$, Lemma~\ref{lem:rec} shows that $M_j(E)$ is bounded, so $u_E\in\ell^2(\Z)$. Hence $\mu$ is carried by the eigenvalues of $H_\theta$, which are countably many; so $\mu$ is pure point. By \eqref{eq:transl} the same applies to $\theta+\alpha$, that is, to the spectral measure of $\delta_1$. So $H_\theta$ has pure point spectrum.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part (3) is Lemma~\ref{lem:sum} together with the trivial converse. Part (1) follows from (3) and \S\ref{sec:conv-case}, part (2) from (3) and \S\ref{sec:div}. In part (4), $\log A(n_j)=o(N_j)$ is in Proposition~\ref{prop:products} and the bounds for eigenfunctions are in \S\ref{sec:div}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:signs}}\label{sec:signs}
+
+Fix $t\in(0,1)$. \phantomsection\label{nt:q}We construct $\alpha$ by its continued fraction; the numbers $q_j$, $j\ge j_0$, will be its denominators from some place on. Choose the first partial quotients so that two consecutive denominators $q_{j_0}<q_{j_0+1}$ satisfy $10q_{j_0}\le q_{j_0+1}\le\lambda^{q_{j_0}/4}$, with $q_{j_0}$ large. Inductively, choose the next partial quotient so that
+\[
+ q_{j+2}=t\,(2\pi q_j)^2\lambda^{q_j}q_{j+1}^{-1}+O(q_{j+1}).
+\]
+The bounds $10q_j\le q_{j+1}\le\lambda^{q_j/4}$ then persist, the relative error in $q_{j+2}$ is summable, and
+\[
+ \log q_{j+2}=Lq_j+o(q_j),\qquad\log q_{j+1}=o(q_j).
+\]
+In particular $\beta(\alpha)=0$. \phantomsection\label{nt:sign}For signs $\varsigma_j$, $j\ge j_0$, let $\langle x\rangle$ be $x$ minus the nearest integer and choose $\theta_\varsigma$ with
+\[
+ 2\theta_\varsigma\equiv-\sum_{i\ge j_0}\varsigma_i\langle q_i\alpha\rangle\pmod 1 .
+\]
+Let $n_j=\sum_{i=j_0}^j\varsigma_iq_i$. Then $\sgn n_j=\varsigma_j$, $N_j=q_j+O(q_{j-1})$ is increasing, and $2\theta_\varsigma+n_j\alpha\equiv-\sum_{i>j}\varsigma_i\langle q_i\alpha\rangle$. Hence
+\[
+ s(n_j)=\nm{q_{j+1}\alpha}\bigl(1+O(q_{j+1}/q_{j+2})\bigr)=q_{j+2}^{-1}\bigl(1+O(q_{j+1}/q_{j+2})\bigr).
+\]
+So \eqref{eq:hyp} holds. Here $n_j-n_{j-1}=\varsigma_jq_j$, so $b_j=1$, $Q_j=q_j$, $\varepsilon_j=\varsigma_j\varsigma_{j-1}$, $\omega_j=\nm{q_j\alpha}=q_{j+1}^{-1}(1+O(q_j/q_{j+1}))$, and by \eqref{eq:T}
+\[
+ T_j=\frac{\lambda^{-q_j}}{(2\pi q_j)^2\,\omega_j\,s(n_j)}=\frac{q_{j+1}q_{j+2}}{(2\pi q_j)^2\lambda^{q_j}}(1+e_j'')=t\,(1+e_j'''),
+\]
+with summable errors $e_j'',e_j'''$. Proposition~\ref{prop:products} gives
+\[
+ \log a_j=\varepsilon_j\log a_{j-1}+2\log t+\hat e_j,\qquad\sum_j|\hat e_j|<\infty .
+\]
+If $\varepsilon_j=1$ for all large $j$, then $a_j$ decays geometrically, so $\sum a_j<\infty$. If $\varepsilon_j=-1$ infinitely often and $a_j\to0$, the recursion at those $j$ would give $\log a_j=-\log a_{j-1}+O(1)\to+\infty$, a contradiction; so $\sum a_j=\infty$. Now apply Theorem~\ref{thm:main}. Translation by $k\alpha$ gives unitarily equivalent operators, and $\{\theta_\varsigma+k\alpha:k\in\Z\}$ is dense in $\T$. \qed
+
+\section{Numerical illustrations}\label{sec:num}
+
+The figures of this section follow the construction of Section~\ref{sec:signs} with $\lambda=2$, $t=1/2$, $q_1=36$ and $q_2=397$, so that $q_3\approx4.4\cdot10^{12}$ and $q_4\approx2.3\cdot10^{113}$. The phase is taken with three terms of the sum defining $\theta_\varsigma$, and we compare the signs $(1,1,1)$, for which $n_1=36$ and $n_2=433$, with the signs $(1,-1,1)$, for which $n_1=36$ and $n_2=-361$. Here $L=\log2$, and $T_1$ and $T_2$ equal $1/2$ to six digits. The pictures illustrate the statements on a small example and are not part of any proof.
+
+Figure~\ref{fig:arith} shows where the two kinds of resonances of the first phase and frequency sit, and Figure~\ref{fig:A} the sizes of $A(\pm N)$ and the recursion behind Theorem~\ref{thm:signs}. Without the error terms, this recursion is $\log a_j=\varepsilon_j\log a_{j-1}+2\log t$ for $a_j=A(n_j)^2$. The computed values of $A(n_1)$ and $A(n_2)$ satisfy it to the three digits kept, for both sign patterns.
+
+The eigenfunctions come from the operator restricted to $[\min(0,n_2)-150,\max(0,n_2)+150]$. Eigenvalues are found by counting sign changes and bisection, and eigenfunctions by the recurrence, in fixed-point arithmetic with $1600$ bits. We normalise them by $u(0)=1$ and keep those with $|u|\le100$ on the box. These box eigenfunctions are not solutions on $\Z$ with $E\in\sigma$, but they let one see the shape described by Lemma~\ref{lem:compare} and Proposition~\ref{prop:law}: Figure~\ref{fig:efun} shows the resonant peaks, and Figure~\ref{fig:law} compares the two sides of the reflection law. At step $2$ they agree to a relative error below $10^{-8}$ for every eigenfunction kept, while at step $1$ the error term is not yet small. In Figure~\ref{fig:efun} the difference $u(n-x)-u(n)u(x)$ stays below $10^{-50}$ on the whole window. At its largest it is about $10^{21}$ times $e^{L|x|-Ln}$, so the factor $e^{o(n)}$ of Lemma~\ref{lem:compare} is not yet small at $n=433$. The constants in part~(4) of Theorem~\ref{thm:main} depend on the eigenfunction, which accounts for the spread in the bottom panel of Figure~\ref{fig:law}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{fig_phase.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{fig_freq.pdf}
+\caption{Left: $-\log s(k)/|k|$ for $1\le|k|\le1100$, with $s(k)=\nm{2\theta+k\alpha}$. The dashed line is $L$. Right: $-\log\nm{k\alpha}/|k|$.}\label{fig:arith}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{fig_A.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{fig_signs.pdf}
+\caption{Left: $\log_{10}A(\pm N)$ for $N\le1100$, signs $(1,1,1)$. Right: the recursion for $a_j$ without error terms, with $\varepsilon_j=1$ for all $j$ (black), $\varepsilon_j=-1$ for all $j$ (grey), and $\varepsilon_j=-1$ exactly when $3$ divides $j$ (dashed).}\label{fig:A}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{fig_efun_same.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{fig_efun_flip.pdf}\\
+\includegraphics[width=0.48\textwidth]{fig_efun_partner.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{fig_reflect.pdf}
+\caption{Top: the eigenfunction with $|u(n_2)|<1$ and energy closest to $0$, for the signs $(1,1,1)$ (left) and $(1,-1,1)$ (right); the dotted lines mark $0$, $n_1$ and $n_2$. Bottom left: the eigenfunction of the first box with the nearest energy among those with $|u(n_2)|>1$. Bottom right: the reflected difference of Lemma~\ref{lem:compare} at $n=n_2$ and the bound $e^{L|x|-Ln}$ without its $e^{o(n)}$ factor.}\label{fig:efun}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{fig_law.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{fig_law_err.pdf}\\
+\includegraphics[width=0.48\textwidth]{fig_ratio_A.pdf}
+\caption{Top left: $|u(n_2)|/|1-u(n_2)^2|$ against $T_2|u(n_1)|^{\varepsilon_2}$ for both boxes; the grey crosses reverse the sign of $\varepsilon_2$. Top right: the relative error of the law at steps $1$ (black) and $2$ (grey). Bottom: $\max\{|u(n_2)|,|u(n_2-1)|\}/A(n_2)$ for eigenfunctions with $|u(n_2)|<1$.}\label{fig:law}
+\end{figure}
+
+\FloatBarrier
+\section{Open problems}\label{sec:questions}
+\begin{enumerate}
+\item Which pairs $(\alpha,\theta)$ with $L=\delta$ and $\beta(\alpha)=0$ have pure point spectrum when the condition $\log N_{j+1}=o(N_j)$ is dropped?
+\item The assumptions force $\alpha$ to be non-Diophantine. What decides the spectral type on the transition line for Diophantine frequencies?
+\item Is there a criterion of the same form on the line $L=\delta$ for frequencies with $\beta(\alpha)>0$?
+\item In the singular continuous case of Theorem~\ref{thm:main}, what are the local dimensions of the spectral measure?
+\item In the pure point case no eigenfunction decays exponentially. Is there dynamical localization, and in which form?
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Code and data availability}
+The proofs do not rely on computer calculations. The figures of Section~\ref{sec:num} are made by the script \texttt{figures.py}. It and the source of this paper are in the repository
+\url{https://github.com/yspennstate/almost-mathieu-phase-transition-line}. Math Brain is described at
+\url{https://github.com/yspennstate/math-brain-public}, and the Brain framework at
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\begin{thebibliography}{99}
+
+\bibitem{AJZ} A.~Avila, S.~Jitomirskaya and Q.~Zhou, \emph{Second phase transition line}, Math.\ Ann.\ \textbf{370} (2018), 271--285; arXiv:1608.01799.
+
+\bibitem{BJ} J.~Bourgain and S.~Jitomirskaya, \emph{Continuity of the Lyapunov exponent for quasiperiodic operators with analytic potential}, J.~Stat.\ Phys.\ \textbf{108} (2002), 1203--1218; arXiv:math-ph/0110040.
+
+\bibitem{HW} J.~He and X.~Wang, \emph{The sharp spectral transition for almost Mathieu operators via alternating resonances}, preprint (2026), arXiv:2608.26590.
+
+\bibitem{HWY} J.~He, X.~Wang and J.~You, \emph{Cumulative resonances of the almost Mathieu operators}, preprint (2026), arXiv:2612.21322.
+
+\bibitem{JitICM} S.~Jitomirskaya, \emph{One-dimensional quasiperiodic operators: global theory, duality, and sharp analysis of small denominators}, in: International Congress of Mathematicians 2022, Vol.~2, pp.~1090--1120, EMS Press, 2023.
+
+\bibitem{JLMaryland} S.~Jitomirskaya and W.~Liu, \emph{Arithmetic spectral transitions for the Maryland model}, Comm.\ Pure Appl.\ Math.\ \textbf{70} (2017), 1025--1051; arXiv:1611.10027.
+
+\bibitem{JLphase} S.~Jitomirskaya and W.~Liu, \emph{Universal reflective-hierarchical structure of quasiperiodic eigenfunctions and sharp spectral transition in phase}, J.~Eur.\ Math.\ Soc.\ \textbf{26} (2024), 2797--2836; arXiv:1802.00781 (theorem numbers as in the arXiv version).
+
+\bibitem{JLcomplete} S.~Jitomirskaya and W.~Liu, \emph{The complete arithmetic transition for the almost Mathieu operator}, preprint (2026), arXiv:2612.23167v2.
+
+\bibitem{JY} S.~Jitomirskaya and F.~Yang, \emph{Phase transition in phase: the interface}, preprint (2021), as listed in \cite{JitICM}.
+
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+A few AI agents worked on this paper, in separate roles. An agent running OpenAI Codex (model \texttt{gpt-6.3-astra}, high reasoning effort) proposed the statements and wrote the first proofs. Other agents, running Anthropic's Claude (model Claude Sonnet 5.6, high effort), acted as referee, writer and second reader: they checked the proofs, corrected them where needed, searched for earlier work and wrote the manuscript. One of them also wrote and ran the script for the figures. The arguments rest on tools known for this operator, Lagrange interpolation and the comparison of a solution with its reflection, due in this setting to Jitomirskaya and Liu \cite{JLphase,JLcomplete}, and on the uniform bounds of Bourgain and Jitomirskaya \cite{BJ}. The proofs have no formal certification, and no person has refereed them. The author set the research direction. The author takes full responsibility for the content.
+
+\clearpage
+\section*{Table of notation}
+The third column gives the section where a symbol is introduced and the fourth links to the defining passage.
+
+\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{9pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}ll@{}}
+Symbol & Meaning & Section & Definition\\
+\hline
+\endhead
+$H_\theta$, $V$, $\alpha$, $\theta$, $\lambda$, $L$ & operator, potential, frequency, phase, coupling, $L=\log\lambda$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:H]{p.~\pageref*{nt:H}}\\
+$\nm t$, $\beta$, $\delta$ & distance to $\Z$; frequency and phase exponents & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:nm]{p.~\pageref*{nt:nm}}\\
+$R(\alpha,\theta)$ & growth rate of $1/C^\pm_N$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:C]{p.~\pageref*{nt:C}}\\
+$\varphi$, $C^\pm_N$ & $2|\sin\pi t|$; products of small divisors & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:C]{p.~\pageref*{nt:C}}\\
+$A(k)$ & terms of the series in Theorem~\ref{thm:main} & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:A]{p.~\pageref*{nt:A}}\\
+$n_j$, $N_j$ & resonant indices and their moduli & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:hyp]{p.~\pageref*{nt:hyp}}\\
+$c,C,\gamma$, $o(\cdot)$ & convention on constants & \hyperref[sec:conv]{\S\ref*{sec:conv}} & \hyperref[nt:conv]{p.~\pageref*{nt:conv}}\\
+$s(k)$, $r(k)$ & $\nm{2\theta+k\alpha}$ and $-\log s(k)$ & \hyperref[sec:arith]{\S\ref*{sec:arith}} & \hyperref[nt:s]{p.~\pageref*{nt:s}}\\
+$Q$, $b$, $\omega$, $Q_j$, $b_j$, $\omega_j$ & period, number of periods, period error & \hyperref[sec:arith]{\S\ref*{sec:arith}} & \hyperref[nt:Qb]{p.~\pageref*{nt:Qb}}\\
+$e(M)$, $l_*$ & error in the sine products; closest index & \hyperref[sec:arith]{\S\ref*{sec:arith}} & \hyperref[nt:e]{p.~\pageref*{nt:e}}\\
+$\sigma$, $E$, $u$ & spectrum; energy; solution of $H_\theta u=Eu$ & \hyperref[sec:transfer]{\S\ref*{sec:transfer}} & \hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}\\
+$e_0(M)$ & error in the transfer bound & \hyperref[sec:transfer]{\S\ref*{sec:transfer}} & \hyperref[nt:e0]{p.~\pageref*{nt:e0}}\\
+$H_I$, $G_I$ & Dirichlet restriction and its Green function & \hyperref[sec:transfer]{\S\ref*{sec:transfer}} & \hyperref[nt:G]{p.~\pageref*{nt:G}}\\
+$e_1(M)$, $J_h(j)$, $\mathfrak d_I$, $\mathfrak s_I$ & interpolation error, centred interval, smallest factors & \hyperref[sec:interp]{\S\ref*{sec:interp}} & \hyperref[nt:e1]{p.~\pageref*{nt:e1}}\\
+$U(x)$ & vector $(u(x),u(x-1))$ of a solution & \hyperref[sec:decay]{\S\ref*{sec:decay}} & \hyperref[nt:U]{p.~\pageref*{nt:U}}\\
+$\tau_M$ & separation threshold & \hyperref[sec:decay]{\S\ref*{sec:decay}} & \hyperref[nt:tau]{p.~\pageref*{nt:tau}}\\
+$e_2(M)$, $[t]_+$ & error in the decay estimate; positive part & \hyperref[sec:decay]{\S\ref*{sec:decay}} & \hyperref[nt:e2]{p.~\pageref*{nt:e2}}\\
+$\kappa(u)$ & growth constant of a solution & \hyperref[sec:conseq]{\S\ref*{sec:conseq}} & \hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}\\
+$\zeta_i$, $\zeta$ & signed phase defect at $n_i$; $\zeta=\zeta_j$ & \hyperref[sec:reflect]{\S\ref*{sec:reflect}} & \hyperref[nt:zeta]{p.~\pageref*{nt:zeta}}\\
+$W_x(f,g)$ & Wronskian & \hyperref[sec:reflect]{\S\ref*{sec:reflect}} & \hyperref[nt:W]{p.~\pageref*{nt:W}}\\
+$\chi_i$, $\chi$ & potential difference under reflection & \hyperref[sec:reflect]{\S\ref*{sec:reflect}} & \hyperref[nt:chi]{p.~\pageref*{nt:chi}}\\
+$p$, $n$ & $N_{j-1}$, $N_j$ in one step & \hyperref[sec:step]{\S\ref*{sec:step}} & \hyperref[nt:step]{p.~\pageref*{nt:step}}\\
+$m$, $\varepsilon_j$, $\varepsilon$ & $n_{j-1}$; relative sign of $n_j,n_{j-1}$ & \hyperref[sec:step]{\S\ref*{sec:step}} & \hyperref[nt:m]{p.~\pageref*{nt:m}}\\
+$\xi$, $A_0$ & period defect $\xi=Q\alpha-A_0$, with $A_0$ the nearest integer & \hyperref[sec:step]{\S\ref*{sec:step}} & \hyperref[nt:xi]{p.~\pageref*{nt:xi}}\\
+$T_j$ & arithmetic coefficient of one step & \hyperref[sec:step]{\S\ref*{sec:step}} & \hyperref[nt:T]{p.~\pageref*{nt:T}}\\
+admissible & class of solutions at step $j$ & \hyperref[sec:step]{\S\ref*{sec:step}} & \hyperref[nt:adm]{p.~\pageref*{nt:adm}}\\
+$\mathsf c$, $\mathsf c_n$ & values $u(m)$, $u(n)$ of the solution & \hyperref[sec:step]{\S\ref*{sec:step}} & \hyperref[nt:cm]{p.~\pageref*{nt:cm}}\\
+$\mathcal D$, $V'$ & phase current & \hyperref[sec:current]{\S\ref*{sec:current}} & \hyperref[nt:D]{p.~\pageref*{nt:D}}\\
+$m_-$, $m_+$ & the smaller and the larger of $0$ and $m$, that is $\min(0,m)$, $\max(0,m)$ & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[nt:mpm]{p.~\pageref*{nt:mpm}}\\
+$I_S$, $I_L$ & short and long open interval & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[nt:I]{p.~\pageref*{nt:I}}\\
+$\psi_a$ & solution with boundary values $1$ and $0$ & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[nt:psi]{p.~\pageref*{nt:psi}}\\
+$\mathfrak g_S$, $\mathfrak g_L$ & end to end Green entries & \hyperref[sec:reduced]{\S\ref*{sec:reduced}} & \hyperref[nt:eta]{p.~\pageref*{nt:eta}}\\
+$a_0$, $a_m$ & reduced diagonal coefficients & \hyperref[sec:reduced]{\S\ref*{sec:reduced}} & \hyperref[nt:ax]{p.~\pageref*{nt:ax}}\\
+$d$ & derivative $a_0'(\theta)$ of the reduced coefficient & \hyperref[sec:reduced]{\S\ref*{sec:reduced}} & \hyperref[nt:d]{p.~\pageref*{nt:d}}\\
+$B$, $O$, $J$ & right end, chain and its end to end entry & \hyperref[sec:lawproof]{\S\ref*{sec:lawproof}} & \hyperref[nt:J]{p.~\pageref*{nt:J}}\\
+$\mu$, $u_E$, $\Phi_f$ & spectral measure of $\delta_0$, the solution at energy $E$ attached to it, its pairing with $f$ & \hyperref[sec:measure]{\S\ref*{sec:measure}} & \hyperref[nt:mu]{p.~\pageref*{nt:mu}}\\
+$\mathcal G_j$ & energies with $\kappa(u_E)\le N_j^{10}$ & \hyperref[sec:measure]{\S\ref*{sec:measure}} & \hyperref[nt:Gj]{p.~\pageref*{nt:Gj}}\\
+$M_j(E)$ & sum of $u_E^2$ over $[-2N_j,2N_j]$ & \hyperref[sec:measure]{\S\ref*{sec:measure}} & \hyperref[nt:Mj]{p.~\pageref*{nt:Mj}}\\
+$X_j$, $a_j$, $Y_j$ & $u_E(n_j)^2$, $A(n_j)^2$, their ratio & \hyperref[sec:average]{\S\ref*{sec:average}} & \hyperref[nt:XY]{p.~\pageref*{nt:XY}}\\
+$f_t$ & the fraction $y/(t+y)$ & \hyperref[sec:average]{\S\ref*{sec:average}} & \hyperref[nt:ft]{p.~\pageref*{nt:ft}}\\
+$q_j$ & denominators in the example & \hyperref[sec:signs]{\S\ref*{sec:signs}} & \hyperref[nt:q]{p.~\pageref*{nt:q}}\\
+$\varsigma_j$, $\theta_\varsigma$, $\langle x\rangle$ & signs, the phase they define, signed distance to $\Z$ & \hyperref[sec:signs]{\S\ref*{sec:signs}} & \hyperref[nt:sign]{p.~\pageref*{nt:sign}}\\
+$\dist$, $\sgn$, $\tr$, $\Imm$ & distance, sign, trace and imaginary part & \hyperref[sec:conv]{\S\ref*{sec:conv}} & \hyperref[nt:op]{p.~\pageref*{nt:op}}\\
+$g_\tau$, $x_l$ & truncated logarithm and the points $t+l\alpha$ of one proof & \hyperref[sec:arith]{\S\ref*{sec:arith}} & \hyperref[nt:gtau]{p.~\pageref*{nt:gtau}}\\
+$g_s$ & products $F_s\overline{F_0}$ of dual functions & \hyperref[sec:current]{\S\ref*{sec:current}} & \hyperref[nt:gs]{p.~\pageref*{nt:gs}}\\
+$g_a$ & the four translates and reflections of the solution & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[nt:ga]{p.~\pageref*{nt:ga}}\\
+$f_i$ & the factor $\varphi(i\alpha)$ & \hyperref[sec:products]{\S\ref*{sec:products}} & \hyperref[nt:fi]{p.~\pageref*{nt:fi}}\\
+$f_s$ & the solution at the point $F_s$, cut to a finite window & \hyperref[sec:average]{\S\ref*{sec:average}} & \hyperref[nt:fs]{p.~\pageref*{nt:fs}}\\
+$U_j$ & the average $\int f_t(Y_j)\,d\mu$ & \hyperref[sec:conv-case]{\S\ref*{sec:conv-case}} & \hyperref[nt:Uj]{p.~\pageref*{nt:Uj}}\\
+\end{longtable}
+
+\end{document}

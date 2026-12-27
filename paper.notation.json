@@ -1,0 +1,1314 @@
+{
+ "labels": {
+  "nt:A": [
+   "1.2",
+   "2",
+   "section*.4"
+  ],
+  "nt:C": [
+   "1.1",
+   "1",
+   "section*.3"
+  ],
+  "nt:D": [
+   "4.3",
+   "8",
+   "section*.29"
+  ],
+  "nt:G": [
+   "3.1",
+   "4",
+   "section*.14"
+  ],
+  "nt:Gj": [
+   "6.1",
+   "14",
+   "section*.41"
+  ],
+  "nt:H": [
+   "1.1",
+   "1",
+   "section*.1"
+  ],
+  "nt:I": [
+   "4.4",
+   "8",
+   "section*.32"
+  ],
+  "nt:J": [
+   "4.7",
+   "11",
+   "section*.38"
+  ],
+  "nt:Mj": [
+   "6.1",
+   "14",
+   "section*.42"
+  ],
+  "nt:Qb": [
+   "2.1",
+   "3",
+   "section*.9"
+  ],
+  "nt:T": [
+   "4.2",
+   "7",
+   "section*.26"
+  ],
+  "nt:U": [
+   "3.3",
+   "5",
+   "section*.16"
+  ],
+  "nt:Uj": [
+   "6.5",
+   "16",
+   "section*.46"
+  ],
+  "nt:W": [
+   "4.1",
+   "7",
+   "section*.21"
+  ],
+  "nt:XY": [
+   "6.3",
+   "14",
+   "section*.43"
+  ],
+  "nt:adm": [
+   "4.2",
+   "7",
+   "section*.27"
+  ],
+  "nt:ax": [
+   "4.5",
+   "10",
+   "section*.36"
+  ],
+  "nt:chi": [
+   "4.1",
+   "7",
+   "section*.22"
+  ],
+  "nt:cm": [
+   "4.2",
+   "7",
+   "section*.28"
+  ],
+  "nt:conv": [
+   "1.5",
+   "3",
+   "section*.7"
+  ],
+  "nt:d": [
+   "3",
+   "10",
+   "section*.37"
+  ],
+  "nt:e": [
+   "2.2",
+   "4",
+   "section*.10"
+  ],
+  "nt:e0": [
+   "3.1",
+   "4",
+   "section*.13"
+  ],
+  "nt:e1": [
+   "3.1",
+   "5",
+   "section*.15"
+  ],
+  "nt:e2": [
+   "3.2",
+   "5",
+   "section*.18"
+  ],
+  "nt:eta": [
+   "4.5",
+   "10",
+   "section*.35"
+  ],
+  "nt:fi": [
+   "5",
+   "12",
+   "section*.39"
+  ],
+  "nt:fs": [
+   "6.3",
+   "15",
+   "section*.45"
+  ],
+  "nt:ft": [
+   "6.3",
+   "14",
+   "section*.44"
+  ],
+  "nt:ga": [
+   "4.4",
+   "9",
+   "section*.34"
+  ],
+  "nt:gs": [
+   "4.3",
+   "8",
+   "section*.30"
+  ],
+  "nt:gtau": [
+   "2",
+   "4",
+   "section*.11"
+  ],
+  "nt:hyp": [
+   "1.2",
+   "2",
+   "section*.5"
+  ],
+  "nt:kappa": [
+   "3.4",
+   "6",
+   "section*.19"
+  ],
+  "nt:m": [
+   "4.2",
+   "7",
+   "section*.24"
+  ],
+  "nt:mpm": [
+   "4.4",
+   "8",
+   "section*.31"
+  ],
+  "nt:mu": [
+   "6.1",
+   "13",
+   "section*.40"
+  ],
+  "nt:nm": [
+   "1.1",
+   "1",
+   "section*.2"
+  ],
+  "nt:op": [
+   "1.5",
+   "3",
+   "section*.6"
+  ],
+  "nt:psi": [
+   "4.4",
+   "8",
+   "section*.33"
+  ],
+  "nt:q": [
+   "7",
+   "17",
+   "section*.47"
+  ],
+  "nt:s": [
+   "2",
+   "3",
+   "section*.8"
+  ],
+  "nt:sigma": [
+   "3.1",
+   "4",
+   "section*.12"
+  ],
+  "nt:sign": [
+   "7",
+   "17",
+   "section*.48"
+  ],
+  "nt:step": [
+   "4.2",
+   "7",
+   "section*.23"
+  ],
+  "nt:tau": [
+   "3.3",
+   "5",
+   "section*.17"
+  ],
+  "nt:xi": [
+   "4.2",
+   "7",
+   "section*.25"
+  ],
+  "nt:zeta": [
+   "4.1",
+   "7",
+   "section*.20"
+  ],
+  "sec:arith": [
+   "2",
+   "3",
+   "section.2"
+  ],
+  "sec:average": [
+   "6.3",
+   "14",
+   "subsection.6.3"
+  ],
+  "sec:conseq": [
+   "3.4",
+   "6",
+   "subsection.3.4"
+  ],
+  "sec:conv": [
+   "1.5",
+   "3",
+   "subsection.1.5"
+  ],
+  "sec:conv-case": [
+   "6.5",
+   "16",
+   "subsection.6.5"
+  ],
+  "sec:current": [
+   "4.3",
+   "8",
+   "subsection.4.3"
+  ],
+  "sec:decay": [
+   "3.3",
+   "5",
+   "subsection.3.3"
+  ],
+  "sec:interp": [
+   "3.2",
+   "5",
+   "subsection.3.2"
+  ],
+  "sec:intro": [
+   "1",
+   "1",
+   "section.1"
+  ],
+  "sec:lawproof": [
+   "4.7",
+   "11",
+   "subsection.4.7"
+  ],
+  "sec:measure": [
+   "6.1",
+   "13",
+   "subsection.6.1"
+  ],
+  "sec:open": [
+   "4.4",
+   "8",
+   "subsection.4.4"
+  ],
+  "sec:products": [
+   "5",
+   "12",
+   "section.5"
+  ],
+  "sec:reduced": [
+   "4.5",
+   "10",
+   "subsection.4.5"
+  ],
+  "sec:reflect": [
+   "4.1",
+   "7",
+   "subsection.4.1"
+  ],
+  "sec:signs": [
+   "7",
+   "17",
+   "section.7"
+  ],
+  "sec:step": [
+   "4.2",
+   "7",
+   "subsection.4.2"
+  ],
+  "sec:transfer": [
+   "3.1",
+   "4",
+   "subsection.3.1"
+  ]
+ },
+ "pdf": "01ac4f60d7ef8296e888b1417f327d6c14b7a7617eece2bf76ee664ad33c4060",
+ "review": {
+  "items": {
+   "64:F@sec:decay": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:F@sec:interp": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:F@sec:lawproof": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:F@sec:open": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:F_0@sec:decay": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:K@sec:decay": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:K@sec:open": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:M''@sec:mass": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:N@sec:mass": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:N@sec:reflect": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\Delta@sec:arith": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\Delta@sec:curv": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\Lambda@sec:products": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\Lambda_i@sec:conv-case": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\Omega_k@sec:conv-case": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\Phi@sec:open": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\alpha'@sec:curv": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\ell@sec:current": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\mathfrakm@sec:mass": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\mathrme@sec:current": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\mathsfr_1@sec:average": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\mathsfr_2@sec:average": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\nu@sec:conv-case": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\nu^2@sec:current": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:\\tau@sec:products": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:a@sec:open": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:h@sec:decay": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:h@sec:interp": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:h@sec:open": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:l'@sec:arith": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:q@sec:arith": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:q@sec:decay": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:v@sec:current": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:w@sec:lawproof": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:y@sec:average": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:y@sec:open": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "64:z_i@sec:average": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:B_0": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:B_1": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:C'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:C^\\sgnk_{|k|}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:C_t": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:E_i": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:F'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:F''": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:F_1": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:F_s": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:F_t": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:F_{s+1}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:F_{s-1}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:G_O": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 13
+   },
+   "70:G_{I_S}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 13
+   },
+   "70:G_{J_h(j)}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 13
+   },
+   "70:H": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:H^\\rmper_\\vartheta": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 1
+   },
+   "70:H_O": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 1
+   },
+   "70:H_{J_h(j)}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 1
+   },
+   "70:H_{\\theta_\\varsigma}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 1
+   },
+   "70:I": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:I'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:K_1": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:M^{32}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:M_{j-1}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:N_i": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 6
+   },
+   "70:N_{j+1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 6
+   },
+   "70:N_{j-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 6
+   },
+   "70:N_{j-1}^{-7}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 6
+   },
+   "70:P": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:P_p": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:P_v": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:P_{n-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:P_{p-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:P_{|k|-1}^2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:Q^b": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 9
+   },
+   "70:R^{30}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:S": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:T": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:T_2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 25
+   },
+   "70:U_{j-1}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:V_\\vartheta'": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 1
+   },
+   "70:W_0": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 20
+   },
+   "70:W_{-3n}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 20
+   },
+   "70:X": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:X_i": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 39
+   },
+   "70:Y_i": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 39
+   },
+   "70:Y_k": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 39
+   },
+   "70:Y_{j-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 39
+   },
+   "70:Y_{j-1}^{\\varepsilon_j}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 39
+   },
+   "70:\\Delta'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\Delta''": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\Delta_0": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\Phi_\\tau": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:\\Pi": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:\\Pi'": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:\\Pi''": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 4
+   },
+   "70:\\R": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\T": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\Theta_0": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\Z": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\chi_{j-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 21
+   },
+   "70:\\delta_0": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\delta_1": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\hat\\mathfrakg_L": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 32
+   },
+   "70:\\hat\\mathfrakg_L''": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 32
+   },
+   "70:\\hat\\mathfrakg_S": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 32
+   },
+   "70:\\hat\\mathfrakg_S''": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 32
+   },
+   "70:\\hat\\mathfrakg_\\bullet": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 32
+   },
+   "70:\\hat\\mathfrakg_\\bullet'": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 32
+   },
+   "70:\\hat\\mathfrakg_\\bullet''": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 32
+   },
+   "70:\\hata_0": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 33
+   },
+   "70:\\hata_0'": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 33
+   },
+   "70:\\hata_0''": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 33
+   },
+   "70:\\hata_m": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 33
+   },
+   "70:\\hata_m'": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 33
+   },
+   "70:\\hata_m''": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 33
+   },
+   "70:\\hate_j": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\hatv": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\hatv^\\vee": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\lambda^Q": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 1
+   },
+   "70:\\lambda^{q_j}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 1
+   },
+   "70:\\mathcalB": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\mathcalG": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 37
+   },
+   "70:\\mathcalG^\\rmc": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 37
+   },
+   "70:\\mathcalG_{j-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 37
+   },
+   "70:\\mathcalG_{k-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 37
+   },
+   "70:\\mathcalG_{k-1}^\\rmc": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 37
+   },
+   "70:\\mathcalI": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\mathcalP_i": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\mathcalS": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\mathfrakg_L^\\ast": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 32
+   },
+   "70:\\mathfrakg_S^2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 32
+   },
+   "70:\\mathfrakg_\\bullet": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 32
+   },
+   "70:\\mathsfc^2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 27
+   },
+   "70:\\mathsfc_1^2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 27
+   },
+   "70:\\mathsfc_2^2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 27
+   },
+   "70:\\mathsfc_n^2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 27
+   },
+   "70:\\mathsfc_s": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 27
+   },
+   "70:\\omega^2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 9
+   },
+   "70:\\omega^3": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 9
+   },
+   "70:\\omega^{-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 9
+   },
+   "70:\\omega^{2b-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 9
+   },
+   "70:\\pi": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\psi": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 31
+   },
+   "70:\\psi_{a'}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 31
+   },
+   "70:\\rho": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\rho'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\theta'": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 1
+   },
+   "70:\\tilde": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\tildew": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\varepsilon_2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 23
+   },
+   "70:\\varpi": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\varrho": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:\\varsigma": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 42
+   },
+   "70:\\varsigma_i": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 42
+   },
+   "70:\\vartheta": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 1
+   },
+   "70:a'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:a'_j": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 39
+   },
+   "70:a_0'": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 33
+   },
+   "70:a_i": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 39
+   },
+   "70:a_{j-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 39
+   },
+   "70:d^2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 34
+   },
+   "70:d_0": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 34
+   },
+   "70:e'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-0.8Ln}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-0.8Lp}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-2LN_j}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-2LN}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-2Lh+o(p)}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-Lh/4+o(p)}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-Ln+o(n)}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-Lp+o(p)}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-Lp/10+o(p)}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-L|k|}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-L|x|}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-\\gammap}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-c'N}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-c'n}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-cN_i}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-cN}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-cn}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-cp}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{-o(p)}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{L|x|-Ln}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{T+1}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{T_0}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{e'}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{o(M)}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{o(N)}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{o(n)}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e^{o(p)}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e_j'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e_j''": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:e_j'''": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:f_\\tau": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 40
+   },
+   "70:f_{\\tau/(1+\\tau)^2}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 40
+   },
+   "70:f_{t'}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:i": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:i'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:i_0": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:j_0": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:k'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:k_0": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:n_1": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 6
+   },
+   "70:n_2": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 6
+   },
+   "70:n_i": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 6
+   },
+   "70:n_{j-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 6
+   },
+   "70:p^{-7}": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:q'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:q_i": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 41
+   },
+   "70:q_{j+1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 41
+   },
+   "70:q_{j+1}^{-1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 41
+   },
+   "70:q_{j+2}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 41
+   },
+   "70:q_{j_0+1}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 41
+   },
+   "70:q_{j_0}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 41
+   },
+   "70:r_j": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:t'": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:target-row-10@nt:e": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 10
+   },
+   "70:target-row-11@nt:sigma": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 11
+   },
+   "70:target-row-14@nt:e1": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 14
+   },
+   "70:target-row-17@nt:e2": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 17
+   },
+   "70:target-row-19@nt:zeta": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 19
+   },
+   "70:target-row-21@nt:chi": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 21
+   },
+   "70:target-row-29@nt:mpm": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 29
+   },
+   "70:target-row-33@nt:ax": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 33
+   },
+   "70:target-row-36@nt:mu": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 36
+   },
+   "70:target-row-3@nt:C": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 3
+   },
+   "70:target-row-43@nt:op": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 43
+   },
+   "70:target-row-44@nt:gtau": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 44
+   },
+   "70:target-row-5@nt:A": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 5
+   },
+   "70:target-row-9@nt:Qb": {
+    "reason": "the linked point is at the sentence defining this row",
+    "row": 9
+   },
+   "70:u_F": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 11
+   },
+   "70:u_{E_i}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 11
+   },
+   "70:u_{F_s}": {
+    "reason": "derived form, component or instance of the quantity in this row",
+    "row": 11
+   },
+   "70:v_0": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:x_1": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:x_2": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:x_\\ast": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:x_s": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:y_\\ast": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:y_i": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:z": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:z^\\pm_x": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   },
+   "70:z^s": {
+    "reason": "standard notation, or a variable defined and used inside one proof",
+    "row": 0
+   }
+  },
+  "source": "f33ae7724a5bb82d8616d9be63a322b315c87000b4da07ee0082ad137bdda5c4"
+ },
+ "source": "f33ae7724a5bb82d8616d9be63a322b315c87000b4da07ee0082ad137bdda5c4",
+ "version": "1.0"
+}
